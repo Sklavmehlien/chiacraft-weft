@@ -1,0 +1,68 @@
+[
+ {
+  "kind": "item",
+  "name": "forge_hammer",
+  "what": "a heavy blacksmith's forging hammer, a tool lying on the diagonal: a big squared iron (#202322 #393f3c #6c6b70 #9a9a9c #c3c3c0 #e2e1da) head at the top right with two flat striking faces, on a stout oak handle (#372f23 #534734 #6a5a41 #8c7552) with an iron collar under the head, handle end at the bottom left",
+  "diagonal": true
+ },
+ {
+  "kind": "item",
+  "name": "iron_plate",
+  "what": "a square plate of iron (#202322 #393f3c #6c6b70 #9a9a9c #c3c3c0 #e2e1da): a flat thin sheet seen three-quarter from above, slightly bevelled edges, a lit top face with faint rolling streaks and a 2-px darker side along the bottom and right, centred"
+ },
+ {
+  "kind": "item",
+  "name": "iron_rod",
+  "what": "an iron (#202322 #393f3c #6c6b70 #9a9a9c #c3c3c0 #e2e1da) rod: a long thin round bar lying on the diagonal from the bottom left to the top right, 3 px thick, a bright highlight line along its upper side, both ends cut flat"
+ },
+ {
+  "kind": "item",
+  "name": "iron_gear",
+  "what": "an iron (#202322 #393f3c #6c6b70 #9a9a9c #c3c3c0 #e2e1da) gear: a flat round cog wheel with 8 square teeth round its rim, a round hole in the middle and 4 small round holes in the web, seen straight on, lit from the top left, centred"
+ },
+ {
+  "kind": "item",
+  "name": "steam_canister",
+  "what": "a steam canister: a riveted brass pressure bottle (#5a3a12 #9a6a28 #c8963e #e6bf6a) standing upright, a rounded top with a small iron valve, a little round pressure gauge with a cream face on its front, a dark iron band round its middle, centred"
+ },
+ {
+  "kind": "item",
+  "name": "steam_fist",
+  "what": "a steam fist: a heavy mechanical gauntlet seen from the side, the fist pointing right: iron knuckle plates iron (#202322 #393f3c #6c6b70 #9a9a9c #c3c3c0 #e2e1da) over a brass forearm cylinder (#5a3a12 #9a6a28 #c8963e #e6bf6a) with a tiny pressure gauge and a copper pipe, a small white puff of steam at the back, centred"
+ },
+ {
+  "kind": "item",
+  "name": "parachute",
+  "what": "a packed parachute, front view: a tight olive-green canvas pack (#2e3420 #46502e #606e40 #7e8c56) with stitched seams, two brown leather shoulder straps (#4a2e1a #6e4626) and a red pull-ring ripcord handle (#8a1a14 #c8322a) on its front, centred"
+ },
+ {
+  "kind": "item",
+  "name": "treated_boat",
+  "what": "a small rowing boat of dark creosote-treated planks (#1f1a16 #2e261f #44382c #5a4a38 #6e5a42), seen three-quarter from above, bow pointing to the top right, two plank seats inside, iron nail heads along the rim"
+ },
+ {
+  "kind": "item",
+  "name": "handcar",
+  "what": "a railway handcar seen three-quarter from the side: a small flat deck of oak planks (#534734 #6a5a41 #8c7552) on four small iron (#202322 #393f3c #6c6b70 #9a9a9c #c3c3c0 #e2e1da) wheels, an iron see-saw pump lever on an A-frame standing up in the middle, centred"
+ },
+ {
+  "kind": "item",
+  "name": "shot_wire",
+  "what": "a coil of shot wire: a neat round coil of thin copper wire (#472512 #7a4220 #c4743e #de8d51) wound in several turns, one loose end sticking out to the right with a small brass clip on it, centred"
+ },
+ {
+  "kind": "item",
+  "name": "stencil_blank",
+  "what": "a blank steel casting stencil: a thick square plate of blue-grey steel (#252c3a #3d4a5c #5a6a80 #7e90a6 #a8b8ca) seen straight from above, its bevelled edge lit on the top and left and shaded on the bottom and right, a rivet in each corner, its middle plain and flat with nothing on it, filling 26 x 26 px, centred"
+ },
+ {
+  "kind": "item",
+  "name": "sand_stencil_blank",
+  "what": "a blank sand casting mould seen straight from above: a square frame of oak (#372f23 #534734 #6a5a41 #8c7552) 2 px wide holding packed damp moulding sand (#6a5a3e #8e7a52 #b09a6a #c8b484), the sand flat, fine-grained and plain in the middle with nothing on it, filling 26 x 26 px, centred"
+ },
+ {
+  "kind": "item",
+  "name": "mold_blank",
+  "what": "a blank press die: a thick square block of dark tool steel (#24242a #36383f #4c4f58 #686c76 #858a94) seen three-quarter from above, its top face flat and plain with nothing on it, a bolt hole near two corners, a 3-px darker side along the bottom and right, centred"
+ }
+]
