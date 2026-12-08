@@ -3379,6 +3379,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "ironworks"
+version = "0.1.0"
+dependencies = [
+ "base_api",
+ "weft_sdk",
+]
+
+[[package]]
 name = "is-terminal"
 version = "0.4.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"

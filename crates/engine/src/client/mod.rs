@@ -1271,7 +1271,12 @@ impl Client {
             let mut dyaw = e.target_yaw - e.yaw;
             dyaw = (dyaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             e.yaw += dyaw * k as f32;
-            e.body_yaw = turn_body(e.body_yaw, e.yaw, walked.unwrap_or(e.pos - before), dt as f32);
+            // Kinematic bodies (machine parts, wheels) face their yaw; walkers turn their body.
+            e.body_yaw = if c.game.entities[e.kind as usize].is(weft_abi::entity_flags::KINEMATIC) {
+                e.yaw
+            } else {
+                turn_body(e.body_yaw, e.yaw, walked.unwrap_or(e.pos - before), dt as f32)
+            };
             e.arm_swing = e
                 .arm_swing
                 .map(|p| p + dt as f32 / 0.3)

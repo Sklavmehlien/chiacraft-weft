@@ -239,6 +239,9 @@ pub mod comp {
     pub const ATTACK_DAMAGE: &str = "attack_damage";
     /// Item: ticks of holding the use button before it takes effect (food 32); slows while held.
     pub const USE_TICKS: &str = "use_ticks";
+    /// Item: how it is held while the use button charges it (`use_pose`): eaten (0, the default)
+    /// or hammered, a blow every half second, glowing hotter as it charges (1).
+    pub const USE_POSE: &str = "use_pose";
     /// Item: full swings per second (a sword 1.6). An empty hand does 4.
     pub const ATTACK_SPEED: &str = "attack_speed";
     /// Item: a full swing standing on the ground also hits what stands next to the target.
@@ -284,6 +287,9 @@ pub mod comp {
     pub const NAME: &str = "core:name";
     /// Blocks connecting energy networks.
     pub const CONDUCTOR: &str = "conductor";
+    /// Block: the most energy per tick a network with this conductor in it moves (`u32`); a
+    /// network carries what its weakest conductor allows. None: no limit.
+    pub const CONDUCTOR_LIMIT: &str = "conductor_limit";
     /// Entity component, layout `Energy`.
     pub const ENERGY: &str = "energy";
     /// Item shown on the wearer's model: `Worn`, plus `worn_texture: str` in the wearer's skin layout.
@@ -331,6 +337,14 @@ pub mod comp {
 
 /// Harvest levels (`tool_level` of a tool, `harvest_level` of a block) of the vanilla tiers.
 /// Hundreds apart so mods fit their own tiers in between (a 250 tool mines up to 250).
+/// How an item is held while its use charges (`comp::USE_POSE`).
+pub mod use_pose {
+    /// Up to the mouth, like food.
+    pub const EAT: u32 = 0;
+    /// Hammered: raised and brought down once every half second, glowing hotter as it charges.
+    pub const STRIKE: u32 = 1;
+}
+
 pub mod tool_tier {
     pub const WOOD: u32 = 0;
     pub const STONE: u32 = 100;
@@ -1697,6 +1711,9 @@ pub struct Host {
     pub entity_after: unsafe extern "C" fn(world: *mut WorldCtx, entity: u64, ticks: u32, event: u32, data: Slice<u8>),
     pub reg_recipe: unsafe extern "C" fn(reg: *mut Registrar, desc: *const RecipeDesc),
     pub reg_menu: unsafe extern "C" fn(reg: *mut Registrar, desc: *const MenuDesc),
+    /// `cb` (`MenuArgs`) also runs for menu `menu` (any mod's), after its own callback of that
+    /// `menu_hook` (a changed slot, a taken output, a tick while open).
+    pub reg_menu_hook: unsafe extern "C" fn(reg: *mut Registrar, menu: Str, hook: u32, cb: Callback),
     /// Menu opened by the inventory key.
     pub set_player_menu: unsafe extern "C" fn(reg: *mut Registrar, menu: Str),
     /// Block entity kind created (with an inventory of `slots`) when the block is placed, removed
@@ -2199,6 +2216,8 @@ pub struct Host {
     /// The state the terrain leaves at the top of column (`x`, `z`): 0 where caves took it or the
     /// dimension has no terrain.
     pub dim_surface: unsafe extern "C" fn(dim: u32, seed: u64, x: i32, z: i32) -> u32,
+    /// What a dropped item entity holds (empty for any other entity).
+    pub item_entity_stack: unsafe extern "C" fn(world: *mut WorldCtx, id: u64) -> ItemStack,
 }
 
 /// Natural spawning around players (`Host::reg_spawn`). Every two seconds the engine tries a few
@@ -2801,6 +2820,13 @@ pub mod stage {
     pub const ADD: u32 = 100;
     pub const MULTIPLY: u32 = 200;
     pub const FINAL: u32 = 300;
+}
+
+/// Which callback of another mod's menu `Host::reg_menu_hook` joins.
+pub mod menu_hook {
+    pub const CHANGE: u32 = 0;
+    pub const TAKE: u32 = 1;
+    pub const TICK: u32 = 2;
 }
 
 /// Value chains the engine runs.

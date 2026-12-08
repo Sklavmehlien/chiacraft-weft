@@ -1443,6 +1443,10 @@ impl Backend for VulkanBackend {
         }
     }
 
+    fn wait_frame_slot(&mut self) {
+        self.ensure_slot_ready();
+    }
+
     fn begin_frame(&mut self) -> Option<FrameInfo> {
         self.ensure_slot_ready();
         if self.dirty_swapchain || self.swapchain.is_none() {

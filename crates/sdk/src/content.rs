@@ -1636,6 +1636,10 @@ impl ItemBuilder<'_> {
     pub fn use_ticks(self, ticks: u32) -> Self {
         self.set(&c::USE_TICKS, ticks)
     }
+    /// How it is held while the use button charges it (`abi::use_pose`; eaten by default).
+    pub fn use_pose(self, pose: u32) -> Self {
+        self.set(&c::USE_POSE, pose)
+    }
     /// Full swings per second: hitting sooner does less (a sword 1.6, an empty hand 4).
     pub fn attack_speed(self, per_second: f32) -> Self {
         self.set(&c::ATTACK_SPEED, per_second)

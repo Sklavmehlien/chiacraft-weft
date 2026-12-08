@@ -967,7 +967,17 @@ impl EntityRenderer {
                 Some(m) => {
                     hand_item = self
                         .item_model(textures, h.stack.item)
-                        .map(|(first, n)| (item_instance(m, first, 0.0, shade(cam.pos)), n))
+                        .map(|(first, n)| {
+                            let mut inst = item_instance(m, first, 0.0, shade(cam.pos));
+                            // A charging strike glows red-hot: full light, the red of the hurt flash
+                            // (the only tint an item in the hand takes) rising, pulsing once full.
+                            if let Some(g) = strike_charge(&h).filter(|g| *g > 0.0) {
+                                let pulse = if g >= 1.0 { 0.12 * (h.age * 9.0).sin() } else { 0.0 };
+                                inst.color = [1.0, 1.0, 1.0, (0.55 * g + pulse).clamp(0.0, 1.0)];
+                                inst.ids2[1] = u32::MAX;
+                            }
+                            (inst, n)
+                        })
                 }
                 None => {
                     // The arm is the player model's own right arm bone.
@@ -1129,6 +1139,37 @@ fn hand_transform(cam: &Camera, h: &Hand, pose: Mat4) -> Option<Mat4> {
     let view = hand_space(cam, h, pose);
     let deg = |d: f32| d.to_radians();
     let swing_sin = (p * p * PI).sin();
+    // A strike being worked: hammering, a blow every `STRIKE_BLOW_TICKS`, raised slowly and
+    // brought down fast.
+    if let (Some(_), Some((left, all))) = (strike_charge(h), h.using) {
+        let elapsed = (all - left).max(0.0);
+        let phase = (elapsed % STRIKE_BLOW_TICKS) / STRIKE_BLOW_TICKS;
+        let up = if left <= 0.0 {
+            0.0
+        } else if phase < 0.7 {
+            (phase / 0.7 * PI / 2.0).sin()
+        } else {
+            let d = (phase - 0.7) / 0.3;
+            1.0 - d * d
+        };
+        // Eased in from the resting hold over the first few ticks.
+        let w = (elapsed / 4.0).min(1.0);
+        let down = (1.0 - up) * w;
+        let up = up * w;
+        // Turned about the hand, not the eye, so it stays in sight: raised, it leans in over the
+        // shoulder; struck, its head is down in front.
+        let arm = view
+            * Mat4::from_translation(Vec3::new(0.56 - 0.1 * up - 0.03 * down, -0.52 + 0.14 * up - 0.1 * down - h.lowered * 0.6, -0.72 - 0.04 * down))
+            * Mat4::from_rotation_x(deg(10.0 * up - 38.0 * down))
+            * Mat4::from_rotation_z(deg(30.0 * up + 6.0 * down));
+        return Some(
+            arm * Mat4::from_translation(Vec3::new(1.13, 3.2, 1.13) / 16.0)
+                * Mat4::from_rotation_y(deg(-90.0))
+                * Mat4::from_rotation_z(deg(25.0))
+                * Mat4::from_scale(Vec3::splat(0.68))
+                * Mat4::from_translation(Vec3::splat(-0.5)),
+        );
+    }
     // Vanilla's applyEatTransform: up to the mouth, bobbing once it is there.
     let view = h.using.map_or(view, |(left, all)| {
         let done = left / all;
@@ -1250,6 +1291,17 @@ fn rows(m: Mat4) -> [[f32; 4]; 3] {
 }
 
 /// An item model instance: `m` places the model's unit cube.
+/// Ticks between two blows of a strike being worked (`use_pose::STRIKE`).
+pub const STRIKE_BLOW_TICKS: f32 = 10.0;
+
+/// How far a strike (`use_pose::STRIKE`) in the hand is charged, 0..1; `None` if it isn't one
+/// being charged.
+fn strike_charge(h: &Hand) -> Option<f32> {
+    let (left, all) = h.using?;
+    (crate::content::use_pose(content(), h.stack.item) == weft_abi::use_pose::STRIKE)
+        .then(|| (1.0 - left / all.max(1.0)).clamp(0.0, 1.0))
+}
+
 fn item_instance(m: Mat4, first: u32, hurt: f32, light: u32) -> GpuBox {
     GpuBox { rows: rows(m), color: [1.0, 1.0, 1.0, hurt], ids: [0, 0, first, 0], ids2: [0, light, 0, 0], ..Default::default() }
 }

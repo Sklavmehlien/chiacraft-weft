@@ -1003,8 +1003,9 @@ impl Dim {
                 .insert(id, Box::new(Space::with_blocks(c, blocks)));
         }
         let mut e = Entity::new(id, kind, self.place.to_world(pos), 0.0);
-        // Solid bodies collide as axis-aligned boxes, so they start square to the world.
-        if !k.is(ef::SOLID) {
+        // Solid bodies collide as axis-aligned boxes, and kinematic ones (machine parts) are
+        // turned by their mod, so they start square to the world.
+        if !k.is(ef::SOLID) && !k.is(ef::KINEMATIC) {
             e.yaw = (self.rng.float() * std::f32::consts::TAU) - std::f32::consts::PI;
         }
         self.entities.insert(c, e);
@@ -2438,6 +2439,18 @@ impl Dim {
             }
         }
         if let Some(menu) = opens {
+            // A machine's own use (a bucket emptied into it) comes first; else its menu.
+            if c.block_of(state).cb.on_use.is_some() {
+                let r = self.call_block(
+                    c,
+                    state,
+                    |b| b.on_use,
+                    |w| abi::UseArgs { world: w, pos: p.to_array(), state, face: face as u32, player, handled: 0 },
+                );
+                if r.is_some_and(|a| a.handled != 0) {
+                    return true;
+                }
+            }
             // Its block entity's menu, or one of its own (a crafting table).
             let owner = self.anchored(p).unwrap_or(0);
             self.events

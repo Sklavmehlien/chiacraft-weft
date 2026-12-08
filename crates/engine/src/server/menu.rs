@@ -118,15 +118,27 @@ fn call(
     c: &Content,
     player: u64,
     slot: u32,
-    pick: impl Fn(&crate::registry::MenuDef) -> Option<abi::Callback>,
+    hook: u32,
 ) {
+    use abi::menu_hook as h;
     let def = &c.game.menus[m.kind as usize];
-    let Some(cb) = pick(def) else { return };
+    let own = match hook {
+        h::CHANGE => def.on_change,
+        h::TAKE => def.on_take,
+        _ => def.on_tick,
+    };
+    // Its own callback, then other mods' hooks on it.
+    let cbs = own
+        .map(|cb| (def.owner, cb))
+        .into_iter()
+        .chain(def.hooks.iter().filter(|x| x.1 == hook).map(|x| (x.0, x.2)));
     let owner = m.owner;
-    let mut call = MenuCall { menu: m as *mut OpenMenu, dim: dim as *mut Dim, player };
-    let mut ctx = host::CallCtx { dim: dim as *mut Dim };
-    let mut args = abi::MenuArgs { world: ctx.raw(), menu: &mut call as *mut MenuCall as *mut abi::MenuCtx, player, owner, slot };
-    host::invoke(def.owner, cb, &mut args);
+    for (by, cb) in cbs {
+        let mut call = MenuCall { menu: m as *mut OpenMenu, dim: dim as *mut Dim, player };
+        let mut ctx = host::CallCtx { dim: dim as *mut Dim };
+        let mut args = abi::MenuArgs { world: ctx.raw(), menu: &mut call as *mut MenuCall as *mut abi::MenuCtx, player, owner, slot };
+        host::invoke(by, cb, &mut args);
+    }
 }
 
 /// The slots of menu `kind` opened on `owner`, from its groups.
@@ -168,7 +180,7 @@ pub fn open(dim: &mut Dim, c: &Content, player: u64, kind: u32, owner: u64) -> O
         sent_cursor: ItemStack::EMPTY,
         comps_sent: false,
     };
-    call(&mut m, dim, c, player, 0, |d| d.on_change);
+    call(&mut m, dim, c, player, 0, abi::menu_hook::CHANGE);
     m
 }
 
@@ -188,7 +200,7 @@ pub fn out_of_reach(m: &OpenMenu, dim: &Dim, player: u64) -> bool {
 }
 
 pub fn tick(m: &mut OpenMenu, dim: &mut Dim, c: &Content, player: u64) {
-    call(m, dim, c, player, 0, |d| d.on_tick);
+    call(m, dim, c, player, 0, abi::menu_hook::TICK);
 }
 
 /// Returns temp slots and the cursor to the player (dropping what does not fit). Output slots are
@@ -275,10 +287,10 @@ pub fn click(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, 
         set(m, dim, player, slot, sb);
         set(m, dim, player, h, sa);
         if output {
-            call(m, dim, c, player, slot, |d| d.on_take);
+            call(m, dim, c, player, slot, abi::menu_hook::TAKE);
         }
-        call(m, dim, c, player, slot, |d| d.on_change);
-        call(m, dim, c, player, h, |d| d.on_change);
+        call(m, dim, c, player, slot, abi::menu_hook::CHANGE);
+        call(m, dim, c, player, h, abi::menu_hook::CHANGE);
         return;
     }
     if button == CLONE {
@@ -317,7 +329,7 @@ pub fn click(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, 
                 let n = s.count.min(max - m.cursor.count);
                 m.cursor.count += n;
                 set(m, dim, player, i, if n == s.count { ItemStack::EMPTY } else { ItemStack { count: s.count - n, ..s } });
-                call(m, dim, c, player, i, |d| d.on_change);
+                call(m, dim, c, player, i, abi::menu_hook::CHANGE);
             }
         }
         return;
@@ -353,8 +365,8 @@ pub fn click(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, 
                 if rest.count != cur.count {
                     dim.entities.dirty_inv.insert(player);
                     set(m, dim, player, slot, rest);
-                    call(m, dim, c, player, slot, |d| d.on_take);
-                    call(m, dim, c, player, slot, |d| d.on_change);
+                    call(m, dim, c, player, slot, abi::menu_hook::TAKE);
+                    call(m, dim, c, player, slot, abi::menu_hook::CHANGE);
                 }
                 return;
             }
@@ -372,8 +384,8 @@ pub fn click(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, 
                 }
                 dim.entities.dirty_inv.insert(player);
                 set(m, dim, player, slot, ItemStack::EMPTY);
-                call(m, dim, c, player, slot, |d| d.on_take);
-                call(m, dim, c, player, slot, |d| d.on_change);
+                call(m, dim, c, player, slot, abi::menu_hook::TAKE);
+                call(m, dim, c, player, slot, abi::menu_hook::CHANGE);
             }
             return;
         } else if m.cursor.is_empty() {
@@ -384,8 +396,8 @@ pub fn click(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, 
             return;
         }
         set(m, dim, player, slot, ItemStack::EMPTY);
-        call(m, dim, c, player, slot, |d| d.on_take);
-        call(m, dim, c, player, slot, |d| d.on_change);
+        call(m, dim, c, player, slot, abi::menu_hook::TAKE);
+        call(m, dim, c, player, slot, abi::menu_hook::CHANGE);
         return;
     }
 
@@ -453,7 +465,7 @@ pub fn click(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, 
             }
         }
         set(m, dim, player, slot, rest);
-        call(m, dim, c, player, slot, |d| d.on_change);
+        call(m, dim, c, player, slot, abi::menu_hook::CHANGE);
         return;
     }
 
@@ -507,7 +519,7 @@ pub fn click(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, 
     }
     m.cursor = cursor;
     set(m, dim, player, slot, slot_stack);
-    call(m, dim, c, player, slot, |d| d.on_change);
+    call(m, dim, c, player, slot, abi::menu_hook::CHANGE);
 }
 
 /// Dragging the cursor stack over `slots`: button 0 splits it evenly, button 1 leaves one item in
@@ -547,7 +559,7 @@ pub fn drag(m: &mut OpenMenu, dim: &mut Dim, c: &'static Content, player: u64, s
     }
     m.cursor = if left == 0 { ItemStack::EMPTY } else { ItemStack { count: left, ..cur } };
     for &s in &valid {
-        call(m, dim, c, player, s, |d| d.on_change);
+        call(m, dim, c, player, s, abi::menu_hook::CHANGE);
     }
 }
 

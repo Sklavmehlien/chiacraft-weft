@@ -73,6 +73,8 @@ pub struct StateInfo {
     pub drag: f32,
     /// Has the `conductor` tag (part of energy networks).
     pub conductor: bool,
+    /// Energy per tick a network through it moves at most (`conductor_limit`), 0 none.
+    pub conductor_limit: u32,
     /// Liquid id (`Content::liquids`) for liquid blocks.
     pub liquid: Option<u16>,
     /// Face whose neighbor must hold it up, and the tag that neighbor needs (`None`: solid).
@@ -255,6 +257,11 @@ pub struct ItemDef {
 /// Ticks of holding the use button an item asks for, 0 for at once.
 pub fn use_ticks(c: &Content, item: u32) -> u32 {
     c.item_value::<u32>(item, c.ids.use_ticks).unwrap_or(0)
+}
+
+/// How `item` is held while its use charges (`abi::use_pose`).
+pub fn use_pose(c: &Content, item: u32) -> u32 {
+    c.item_value::<u32>(item, c.ids.use_pose).unwrap_or(abi::use_pose::EAT)
 }
 
 /// Full swings per second with an item in hand.
@@ -509,6 +516,7 @@ pub struct Ids {
     pub spawn_egg: Option<u32>,
     pub attack_speed: Option<u32>,
     pub use_ticks: Option<u32>,
+    pub use_pose: Option<u32>,
     pub sweeps: Option<u32>,
     pub no_creative_break: Option<u32>,
     pub snowy: Option<u32>,
@@ -1755,6 +1763,7 @@ fn number_blocks(mods: &[ModMeta], blocks: Vec<(ModId, RawBlock)>, textures: &mu
         friction: 0.6,
         drag: 1.0,
         conductor: false,
+        conductor_limit: 0,
         liquid: None,
         support: None,
         support_near: None,
@@ -1856,6 +1865,7 @@ fn number_blocks(mods: &[ModMeta], blocks: Vec<(ModId, RawBlock)>, textures: &mu
                 friction: 0.6,
                 drag: 1.0,
                 conductor: false,
+                conductor_limit: 0,
                 liquid: None,
                 support: None,
                 support_near: None,
@@ -2366,6 +2376,7 @@ fn component_ids(components: &Components) -> Ids {
         spawn_egg: id(abi::comp::SPAWN_EGG),
         attack_speed: id(abi::comp::ATTACK_SPEED),
         use_ticks: id(abi::comp::USE_TICKS),
+        use_pose: id(abi::comp::USE_POSE),
         sweeps: id(abi::comp::SWEEPS),
         no_creative_break: id(abi::comp::NO_CREATIVE_BREAK),
         snowy: id(abi::comp::SNOWY),
@@ -2383,6 +2394,7 @@ fn flatten_components(states: &mut [StateInfo], item_defs: &mut [ItemDef], compo
         s.conductor = ids
             .conductor
             .is_some_and(|c| components.has(comps::BLOCK, st, c));
+        s.conductor_limit = u32_of(st, abi::comp::CONDUCTOR_LIMIT).unwrap_or(0);
         s.hardness = f32_of(st, abi::comp::HARDNESS).unwrap_or(s.hardness);
         s.friction = f32_of(st, abi::comp::FRICTION).unwrap_or(s.friction);
         s.drag = f32_of(st, abi::comp::DRAG).unwrap_or(s.drag);

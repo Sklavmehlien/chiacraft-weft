@@ -14,8 +14,10 @@ use crate::world::{Cube, DIRS};
 
 #[derive(Default)]
 pub struct Grid {
-    conductors: FxHashSet<IVec3>,
-    nets: Vec<Vec<u64>>,
+    /// Every loaded conductor and its limit (`conductor_limit`, 0 none).
+    conductors: FxHashMap<IVec3, u32>,
+    /// Each network: its endpoints, and the most it moves per tick (its weakest conductor).
+    nets: Vec<(Vec<u64>, i64)>,
     pub dirty: bool,
 }
 
@@ -74,7 +76,7 @@ impl Grid {
         for i in 0..4096usize {
             if c.states[cube.get(i) as usize].conductor {
                 self.conductors
-                    .insert(pos * 16 + crate::world::cube::offset(i));
+                    .insert(pos * 16 + crate::world::cube::offset(i), c.states[cube.get(i) as usize].conductor_limit);
             }
         }
         self.dirty = true;
@@ -82,19 +84,19 @@ impl Grid {
 
     pub fn cube_unloaded(&mut self, pos: IVec3) {
         let before = self.conductors.len();
-        self.conductors.retain(|p| *p >> 4 != pos);
+        self.conductors.retain(|p, _| *p >> 4 != pos);
         self.dirty |= before != self.conductors.len();
     }
 
     pub fn block_changed(&mut self, c: &Content, p: IVec3, old: u32, new: u32) {
         let (a, b) = (c.states[old as usize].conductor, c.states[new as usize].conductor);
         if b {
-            self.conductors.insert(p);
+            self.conductors.insert(p, c.states[new as usize].conductor_limit);
         } else if a {
             self.conductors.remove(&p);
         }
         // Endpoints appear and disappear with block entities next to cables.
-        if a || b || DIRS.iter().any(|d| self.conductors.contains(&(p + *d))) {
+        if a || b || DIRS.iter().any(|d| self.conductors.contains_key(&(p + *d))) {
             self.dirty = true;
         }
     }
@@ -103,7 +105,7 @@ impl Grid {
         self.dirty = false;
         self.nets.clear();
         let mut seen: FxHashSet<IVec3> = FxHashSet::default();
-        let mut order: Vec<IVec3> = self.conductors.iter().copied().collect();
+        let mut order: Vec<IVec3> = self.conductors.keys().copied().collect();
         order.sort_by_key(|p| (p.x, p.y, p.z));
         for start in order {
             if !seen.insert(start) {
@@ -111,11 +113,18 @@ impl Grid {
             }
             let mut stack = vec![start];
             let mut ends: Vec<u64> = Vec::new();
+            let mut limit = match self.conductors.get(&start) {
+                Some(&l) if l > 0 => l as i64,
+                _ => i64::MAX,
+            };
             while let Some(p) = stack.pop() {
                 for d in DIRS {
                     let n = p + d;
-                    if self.conductors.contains(&n) {
+                    if let Some(&l) = self.conductors.get(&n) {
                         if seen.insert(n) {
+                            if l > 0 {
+                                limit = limit.min(l as i64);
+                            }
                             stack.push(n);
                         }
                     } else if let Some(&id) = e.anchors.get(&(frame, n)) {
@@ -128,7 +137,7 @@ impl Grid {
             ends.sort();
             ends.dedup();
             if ends.len() > 1 {
-                self.nets.push(ends);
+                self.nets.push((ends, limit));
             }
         }
     }
@@ -139,12 +148,15 @@ impl Grid {
         if self.dirty {
             self.rebuild(e, frame, c);
         }
-        for net in &self.nets {
+        for (net, limit) in &self.nets {
+            let limit = *limit;
+            let mut most = 1i64;
             let mut offer: Vec<(u64, i64)> = Vec::new();
             let mut want: Vec<(u64, i64)> = Vec::new();
             for &id in net {
                 let Some(v) = read(e, c, id) else { continue };
                 let n = catch_up.map_or(1, |m| m.get(&id).copied().unwrap_or(0)) as i64;
+                most = most.max(n);
                 if v.max_out > 0 && v.stored > 0 {
                     offer.push((id, (v.max_out * n).min(v.stored)));
                 }
@@ -155,7 +167,8 @@ impl Grid {
             // An entity that both offers and wants (a battery) should not feed itself.
             let total_offer: i64 = offer.iter().map(|o| o.1).sum();
             let total_want: i64 = want.iter().map(|w| w.1).sum();
-            let moved = total_offer.min(total_want);
+            // No more than its weakest conductor carries (as many times as ticks are made up).
+            let moved = total_offer.min(total_want).min(limit.saturating_mul(most));
             if moved <= 0 {
                 continue;
             }

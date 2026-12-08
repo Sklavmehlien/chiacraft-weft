@@ -64,6 +64,10 @@ impl World {
     pub fn set_entity(&self, id: u64, s: &EntityState) {
         unsafe { (host().entity_set)(self.raw(), id, s) }
     }
+    /// What a dropped item entity holds; empty for any other entity.
+    pub fn item_stack(&self, id: u64) -> ItemStack {
+        unsafe { (host().item_entity_stack)(self.raw(), id) }
+    }
     /// Adds `v` (blocks per second) to its velocity, players included: a trampoline, a blast.
     pub fn push(&self, id: u64, v: [f64; 3]) {
         unsafe { (host().entity_push)(self.raw(), id, &v) }
@@ -394,6 +398,10 @@ impl EntityEvent {
     }
     pub fn cause(&self) -> u32 {
         self.args.cause
+    }
+    /// Swings the player's arm (`on_interact`).
+    pub fn handled(&mut self) {
+        self.args.handled = 1;
     }
 }
 
@@ -1303,6 +1311,13 @@ impl Registry {
     /// The menu the inventory key opens.
     pub fn player_menu(&mut self, menu: &Menu) {
         unsafe { (host().set_player_menu)(self.raw, Str::new(menu.name())) }
+    }
+
+    /// `f` also runs for `menu` (any mod's, `Menu::named("base:crafting_table")`), after the
+    /// menu's own callback of that `abi::menu_hook` kind: CHANGE, TAKE (an output taken, with
+    /// `m.slot()`), TICK.
+    pub fn menu_hook(&mut self, menu: &Menu, hook: u32, f: impl Fn(&MenuCtx) + Send + Sync + 'static) {
+        unsafe { (host().reg_menu_hook)(self.raw, Str::new(menu.name()), hook, menu_cb(f)) }
     }
 
     /// Gives `block` a block entity of kind `entity` with an inventory of `slots`.

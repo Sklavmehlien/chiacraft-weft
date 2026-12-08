@@ -504,11 +504,14 @@ pub static DURABILITY: Component<u32> = Component::named(abi::comp::DURABILITY);
 pub static ATTACK_DAMAGE: Component<f32> = Component::named(abi::comp::ATTACK_DAMAGE);
 pub static ATTACK_SPEED: Component<f32> = Component::named(abi::comp::ATTACK_SPEED);
 pub static USE_TICKS: Component<u32> = Component::named(abi::comp::USE_TICKS);
+pub static USE_POSE: Component<u32> = Component::named(abi::comp::USE_POSE);
 pub static MINING_SPEED: Component<f32> = Component::named(abi::comp::MINING_SPEED);
 pub static TOOL_LEVEL: Component<u32> = Component::named(abi::comp::TOOL_LEVEL);
 pub static HARVEST_LEVEL: Component<u32> = Component::named(abi::comp::HARVEST_LEVEL);
 pub static DAMAGE: Component<u32> = Component::named(abi::comp::DAMAGE);
 pub static HARDNESS: Component<f32> = Component::named(abi::comp::HARDNESS);
+/// Energy per tick a network with this conductor in it moves at most (its weakest one counts).
+pub static CONDUCTOR_LIMIT: Component<u32> = Component::named(abi::comp::CONDUCTOR_LIMIT);
 pub static FRICTION: Component<f32> = Component::named(abi::comp::FRICTION);
 pub static DRAG: Component<f32> = Component::named(abi::comp::DRAG);
 pub static LIGHT: Component<[u8; 3]> = Component::named(abi::comp::LIGHT);

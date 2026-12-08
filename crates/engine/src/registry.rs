@@ -152,6 +152,8 @@ pub struct MenuDef {
     pub on_take: Option<Callback>,
     pub on_tick: Option<Callback>,
     pub screen: Option<Callback>,
+    /// Other mods' callbacks: (owner, `menu_hook`, callback), in load order.
+    pub hooks: Vec<(ModId, u32, Callback)>,
 }
 
 /// A slot group (`abi::SlotGroupDesc`), its start resolved.
@@ -660,6 +662,8 @@ pub struct RawGame {
     pub categories: Vec<CategoryDef>,
     pub sound_categories: Vec<SoundCategory>,
     pub menus: Vec<(usize, MenuDef)>,
+    /// (owner, menu, `menu_hook`, callback) from `Host::reg_menu_hook`.
+    pub menu_hooks: Vec<(ModId, String, u32, Callback)>,
     pub huds: Vec<HudElement>,
     /// (owner, name, usage, callback).
     pub commands: Vec<(ModId, String, String, Callback)>,
@@ -1105,6 +1109,7 @@ pub(crate) unsafe fn copy_menu(owner: ModId, d: &abi::MenuDesc) -> (usize, MenuD
                 on_take: opt(d.on_take),
                 on_tick: opt(d.on_tick),
                 screen: opt(d.screen),
+                hooks: Vec::new(),
             },
         )
     }
@@ -1305,6 +1310,7 @@ pub fn freeze(
     let mut world_ticks = Vec::new();
     let mut recipes = Vec::new();
     let mut menus = Vec::new();
+    let mut menu_hooks: Vec<(ModId, String, u32, Callback)> = Vec::new();
     let mut player_menu = None;
     let mut player_inventory: Option<(ModId, Vec<(String, u32, u32, u32)>)> = None;
     let mut equipment: Vec<EquipmentSlot> = Vec::new();
@@ -1377,6 +1383,7 @@ pub fn freeze(
         categories.extend(r.categories);
         sound_categories.extend(r.sound_categories);
         menus.extend(r.menus);
+        menu_hooks.extend(r.menu_hooks);
         g.huds.extend(r.huds);
         if let Some((owner, name)) = r.player_menu {
             if player_menu
@@ -1729,6 +1736,13 @@ pub fn freeze(
         write_cell(cell, i as u32);
         g.menu_names.insert(m.name.clone(), i as u32);
         g.menus.push(m);
+    }
+    menu_hooks.sort_by_key(|h| order(h.0));
+    for (owner, menu, hook, cb) in menu_hooks {
+        match g.menu_names.get(&menu) {
+            Some(&i) => g.menus[i as usize].hooks.push((owner, hook, cb)),
+            None => errors.push(format!("menu hook on {menu}: no such menu")),
+        }
     }
     g.screens.sort_by_key(|s| order(s.owner));
     g.screen_parts.sort_by_key(|p| (p.order, order(p.owner)));

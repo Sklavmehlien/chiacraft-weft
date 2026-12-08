@@ -174,7 +174,16 @@ impl Client {
                 self.breaking = None;
             }
             ToClient::Permission(level) => self.permission = level,
-            ToClient::Using(ticks) => self.using = ticks.map(|t| (t as f32, t as f32)),
+            ToClient::Using(ticks) => {
+                // A charged strike done: the arm comes down with it.
+                let struck = ticks.is_none()
+                    && self.using.is_some_and(|(left, _)| left <= 1.0)
+                    && crate::content::use_pose(crate::content::content(), self.hand_stack.item) == weft_abi::use_pose::STRIKE;
+                self.using = ticks.map(|t| (t as f32, t as f32));
+                if struck {
+                    self.swing_arm();
+                }
+            }
             ToClient::Weather { raining, thunder } => self.weather = (raining, thunder),
             ToClient::Flash(id) => {
                 if let Some(e) = self.entities.get_mut(&id) {

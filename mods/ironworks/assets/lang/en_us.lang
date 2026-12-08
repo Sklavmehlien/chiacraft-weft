@@ -1,0 +1,333 @@
+mod.ironworks.name = Ironworks
+mod.ironworks.description = Heavy industry: a coke oven and a blast furnace built from bricks and brought to life with a forge hammer, steel, and thin cables that join any mod's energy network.
+mod.ironworks.authors = Ironworks contributors
+tab.ironworks.ironworks = Ironworks
+
+item.ironworks.forge_hammer = Forge Hammer
+item.ironworks.forge_hammer.tooltip = Hold it on a finished multiblock to bring it to life, or on a blueprint phantom (press {color:key}P{/}) to build it from your inventory. Charged on anything else, it slams the ground and throws back everything around.
+item.ironworks.coke = Coke
+item.ironworks.coke.tooltip = Burns twice as long as coal. Fuels the {color:key}Blast Furnace{/}.
+item.ironworks.steel_ingot = Steel Ingot
+item.ironworks.slag = Slag
+item.ironworks.creosote_bucket = Creosote Bucket
+
+block.ironworks.coke_block = Block of Coke
+block.ironworks.steel_block = Block of Steel
+block.ironworks.coke_bricks = Coke Oven Bricks
+block.ironworks.coke_bricks.tooltip = Build a 3x3x3 cube of these with a {color:key}Coke Oven{/} in the middle of one side, then strike it with a {color:key}Forge Hammer{/}.
+block.ironworks.blast_bricks = Blast Bricks
+block.ironworks.blast_bricks.tooltip = Build a 3x3x3 cube of these with a {color:key}Blast Furnace{/} in the middle of one side, then strike it with a {color:key}Forge Hammer{/}.
+block.ironworks.coke_oven = Coke Oven
+block.ironworks.coke_oven.tooltip = Bakes coal into coke, collecting creosote. Needs no fuel.
+block.ironworks.blast_furnace = Blast Furnace
+block.ironworks.blast_furnace.tooltip = Refines iron into steel, burning coke.
+block.ironworks.cable = Copper Cable
+block.ironworks.cable.tooltip = Carries energy between generators, batteries and machines of any mod. Copper tier: up to {color:key}128 EU/t{/}. A network carries only as much as its weakest wire.
+block.ironworks.creosote = Creosote
+
+recipe.ironworks.coking = Coking
+recipe.ironworks.coking.info = Leaves {color:key}{0} mB{/} of creosote, takes {1} s
+recipe.ironworks.blasting = Blasting
+
+ironworks.status.formed = {#80e080}Formed{/}
+ironworks.status.unformed = {#e08080}Not formed:{/} finish building it, then hold a Forge Hammer on it
+ironworks.tank = Creosote: {color:key}{0}{/} / {1} mB
+ironworks.bucket_slot = An empty bucket here comes out full of creosote
+ironworks.blast_fuel_slot = Coke or a Block of Coke
+
+item.ironworks.graphite = Graphite
+item.ironworks.graphite.tooltip = Baked from a {color:key}Block of Coke{/} in the Coke Oven.
+block.ironworks.arc_casing = Arc Furnace Casing
+block.ironworks.arc_casing.tooltip = Part of the {color:key}Arc Furnace{/}.
+block.ironworks.graphite_electrode = Graphite Electrode
+block.ironworks.graphite_electrode.tooltip = Three stand on the {color:key}Arc Furnace{/}'s roof. They burn down as it works: replace a burnt one and strike the furnace again.
+block.ironworks.arc_furnace = Arc Furnace
+block.ironworks.arc_furnace.tooltip = Melts iron into steel with electricity, fast. Put together on an {color:key}Assembly Bench{/}.{on_key:!core:sneak} Hold sneak for how to build it.{/on_key}{on_key:core:sneak}3 wide, 3 deep, 4 tall. Bottom: 3x3 casing. Middle: a ring of casing around an empty middle, this block in the front. Top: 3x3 casing. On the roof, above the empty middle and the blocks to its left and right: 3 electrodes in a row.{/on_key}
+recipe.ironworks.arc_smelting = Arc Smelting
+recipe.ironworks.arc_smelting.info = Uses {color:key}{0} EU/t{/} for {1} s
+ironworks.energy = Energy: {color:key}{0}{/} / {1} EU
+ironworks.arc.status = Draw: {color:key}{0} EU/t{/} | Electrodes wear in {1} melts
+
+block.ironworks.plant_casing = Power Plant Casing
+block.ironworks.plant_casing.tooltip = Part of the {color:key}Creosote Power Plant{/}.
+block.ironworks.creosote_tank = Creosote Tank
+block.ironworks.creosote_tank.tooltip = Part of the {color:key}Creosote Power Plant{/}.
+block.ironworks.creosote_power_plant = Creosote Power Plant
+block.ironworks.creosote_power_plant.tooltip = Burns creosote for a lot of power: {color:key}160 EU/t{/}.{on_key:!core:sneak} Hold sneak for how to build it.{/on_key}{on_key:core:sneak} 3 wide, 3 deep, 4 tall. Bottom: 3x3 casing, this block in the front. Second layer: 2 rows of casing in front, 3 creosote tanks at the back. On the middle tank: a chimney of 2 bricks. Or press {color:key}P{/} for the blueprint.{/on_key}
+ironworks.plant.fuel_slot = Creosote buckets: poured into the tank, the empty buckets come out below
+ironworks.plant.running = {#80e080}Running{/}: {color:key}{0}{/} / {1} mB, making {2} EU/t
+ironworks.plant.idle = Idle: {color:key}{0}{/} / {1} mB of creosote
+
+block.ironworks.water_turbine = Water Turbine
+block.ironworks.water_turbine.tooltip = Put it under a waterfall: the taller the column of falling water standing on it, the more power (2 EU/t per block, up to 32 blocks).
+ironworks.turbine.status = Falling water above: {color:key}{0}{/} blocks, making {color:key}{1} EU/t{/}
+block.ironworks.axle = Axle
+block.ironworks.axle.tooltip = Carries water wheels. Runs out of the back of a wheel generator.
+block.ironworks.water_wheel = Water Wheel
+block.ironworks.water_wheel.tooltip = Put it on an axle in moving water. A 5 block wide wheel turns around it: the more moving water around it, the faster.
+block.ironworks.wheel_generator = Wheel Generator
+block.ironworks.wheel_generator.tooltip = Run an axle out of its back with up to {color:key}2{/} water wheels on it. 1 EU/t per block of moving water around the wheels.
+block.ironworks.steel_wheel_generator = Steel Wheel Generator
+block.ironworks.steel_wheel_generator.tooltip = Like the wheel generator, but drives up to {color:key}5{/} water wheels.
+ironworks.wheel.status = Wheels: {color:key}{0}{/} / {1} | moving water: {2} | making {color:key}{3} EU/t{/}
+
+key.ironworks.blueprints = Blueprint book / set phantom down
+key.ironworks.rotate_blueprint = Turn blueprint phantom
+ironworks.book.title = {#ffd040}Ironworks Blueprints{/}
+ironworks.book.help = Pick one: its phantom follows where you look. R turns it, P sets it down. Then hold the Forge Hammer on it.
+ironworks.book.clear = Remove phantom
+ironworks.hud.blank =
+ironworks.hud.placing = {#ffd040}{0}{/} (placing)
+ironworks.hud.title = {#ffd040}{0}{/}
+ironworks.hud.have = {#80e080}{0}: {1} / {2}{/}
+ironworks.hud.need = {#e08080}{0}: {1} / {2}{/}
+ironworks.hud.place_help = R turns it, P sets it down here
+ironworks.hud.ready = {#80e080}Hold the Forge Hammer on it to build{/}
+ironworks.hud.missing = {#e08080}Not enough materials{/}
+ironworks.hud.blocked = {#e08080}{0} blocks in the way (red){/}
+hud.ironworks.blueprint_materials = Blueprint materials
+screen.ironworks.blueprints = Blueprints
+
+block.ironworks.steam_pipe = Steam Pipe
+block.ironworks.steam_pipe.tooltip = Carries steam from a boiler to machines. Use a {color:key}Cable{/} on it (or it on a cable) to run both through one block.
+block.ironworks.steam_cable = Steam Pipe and Cable
+block.ironworks.boiler = Boiler Base
+block.ironworks.boiler.tooltip = The controller of the boiler: burns furnace fuel or creosote and boils water into steam.{on_key:!core:sneak} Hold sneak for how to build it.{/on_key}{on_key:core:sneak} Bottom: 3x3 {color:key}Boiler Firebox{/} with this block in the middle of the front. On top: 1 to 8 full 3x3 layers of {color:key}Boiler Vessels{/}. Strike it with a Forge Hammer, or press {color:key}P{/} for the blueprint. Water comes from water blocks around or under the firebox, or from buckets.{/on_key}
+block.ironworks.boiler_vessel = Boiler Vessel
+block.ironworks.boiler_vessel.tooltip = Full 3x3 layers of these stack on a boiler's firebox, up to 8: every layer holds more steam and boils more at once.
+block.ironworks.boiler_firebox = Boiler Firebox
+block.ironworks.boiler_firebox.tooltip = The 3x3 bottom of a boiler, with the {color:key}Boiler Base{/} in the middle of the front.
+block.ironworks.steam_engine = Steam Engine
+block.ironworks.steam_engine.tooltip = Turns steam from pipes into electricity: up to {color:key}80 EU/t{/} from 40 mB of steam a tick.
+item.ironworks.steam_fist = Steam Fist
+item.ironworks.steam_fist.tooltip = Punch mode: mobs you hit fly far away. Launch mode: use it on the ground under you to jump about 3 blocks high. {color:key}Sneak + use{/} switches modes. Refill it in a boiler's charging slot. Under an open {color:key}Parachute{/}, launch mode blasts you forward and up.
+ironworks.boiler.fuel_slot = Anything that burns in a furnace
+ironworks.boiler.bucket_slot = Water or creosote buckets: poured in, the empty buckets come out below
+ironworks.boiler.charge_slot = A Steam Fist or a Steam Canister here fills up with steam
+ironworks.boiler.layers = Layers: {color:key}{0}{/} / {1}
+ironworks.boiler.water = Water: {color:key}{0}{/} / {1} mB
+ironworks.boiler.creosote = Creosote: {color:key}{0}{/} / {1} mB
+ironworks.boiler.steam = Steam: {color:key}{0}{/} / {1} mB
+ironworks.engine.steam = Steam: {color:key}{0}{/} / {1} mB
+ironworks.engine.status = Making {color:key}{0} EU/t{/}
+ironworks.fist.punch_mode = {#f0c070}Steam Fist: Punch{/} | steam {0} / {1}
+ironworks.fist.launch_mode = {#80c0ff}Steam Fist: Launch{/} | steam {0} / {1}
+hud.ironworks.steam_fist = Steam fist mode
+
+# Steam press
+block.ironworks.steam_press = Steam Press
+block.ironworks.steam_press.tooltip = Stamps ingots into plates, rods and gears with steam from pipes. The {color:key}mold{/} in its mold slot picks the shape.{on_key:!core:sneak} Hold sneak for how to build it.{/on_key}{on_key:core:sneak} 2 wide, 1 deep, 2 tall: this block at the bottom left of the front, a {color:key}Press Casing{/} to its right, two {color:key}Press Heads{/} on top. Strike it with a Forge Hammer, or press {color:key}P{/} for the blueprint.{/on_key}
+block.ironworks.press_casing = Press Casing
+block.ironworks.press_casing.tooltip = The bed of a steam press, right of its controller.
+block.ironworks.press_head = Press Head
+block.ironworks.press_head.tooltip = The ram of a steam press: two of them on top of it.
+ironworks.press.mold_slot = A mold: it decides what the press makes, and is never used up
+item.ironworks.plate_mold = Plate Mold
+item.ironworks.plate_mold.tooltip = In a steam press: 1 ingot into 1 plate.
+item.ironworks.rod_mold = Rod Mold
+item.ironworks.rod_mold.tooltip = In a steam press: 1 ingot into 2 rods.
+item.ironworks.gear_mold = Gear Mold
+item.ironworks.gear_mold.tooltip = In a steam press: 2 ingots into 1 gear.
+item.ironworks.iron_plate = Iron Plate
+item.ironworks.iron_rod = Iron Rod
+item.ironworks.iron_gear = Iron Gear
+item.ironworks.steel_plate = Steel Plate
+item.ironworks.steel_rod = Steel Rod
+item.ironworks.steel_gear = Steel Gear
+recipe.ironworks.pressing = Pressing
+
+# Conveyors
+block.ironworks.conveyor_belt = Conveyor Belt
+block.ironworks.conveyor_belt.tooltip = Carries dropped items away from you as you lay it, and feeds the machine at its end: the press, the boiler, furnaces, chests. Each item goes into the slot that takes it.
+block.ironworks.extractor = Extractor
+block.ironworks.extractor.tooltip = Put it against a machine: it pulls out what the machine made (anything from a chest) and drops it on its other side, onto a conveyor belt.
+
+# Treated wood and the boat
+block.ironworks.treated_planks = Treated Planks
+block.ironworks.treated_planks.tooltip = Planks soaked in creosote: water does not get into them.
+item.ironworks.treated_boat = Treated Boat
+item.ironworks.treated_boat.tooltip = A 3x2 boat of treated planks that glides far and goes fast. Use it on water. Use its {color:key}helm{/} to steer (WASD go where you look, sneak lets go); break the helm to pick the boat up again. Put a {color:key}Coal{/} or {color:key}Steam Boat Engine{/} on its deck to go faster.
+block.ironworks.boat_helm = Boat Helm
+block.ironworks.boat_helm.tooltip = Steers a treated boat. Use it to take the helm.
+block.ironworks.boat_coal_engine = Coal Boat Engine
+block.ironworks.boat_coal_engine.tooltip = On a boat's deck: use furnace fuel on it to fill it. While it burns the boat goes {color:key}+5{/} blocks a second faster.
+block.ironworks.boat_steam_engine = Steam Boat Engine
+block.ironworks.boat_steam_engine.tooltip = On a boat's deck: use a charged {color:key}Steam Canister{/} on it to fill it. While it has steam the boat goes {color:key}+7{/} blocks a second faster.
+item.ironworks.steam_canister = Steam Canister
+item.ironworks.steam_canister.tooltip = Holds 4000 mB of steam. Charge it in a boiler's charging slot, then use it on a Steam Boat Engine.
+ironworks.boat.steering = {#80c0ff}At the helm{/}: WASD steer where you look, {color:key}sneak{/} lets go
+hud.ironworks.treated_boat = Boat steering
+
+# Assembly bench
+block.ironworks.assembly_bench = Assembly Bench
+block.ironworks.assembly_bench.tooltip = A big workbench with a {color:key}5x5{/} grid, for parts too large for a crafting table, like the {color:key}Arc Furnace{/} core. Takes two blocks.
+menu.ironworks.assembly_bench = Assembly Bench
+recipe.ironworks.assembly = Assembly
+
+# Construction
+ironworks.build.progress = Under construction {0}%
+ironworks.build.done = Construction complete
+
+# Wire tiers
+block.ironworks.gold_wire = Gold Wire
+block.ironworks.gold_wire.tooltip = Carries energy like a cable, up to {color:key}512 EU/t{/}. A network carries only as much as its weakest wire.
+block.ironworks.silver_wire = Silver Wire
+block.ironworks.silver_wire.tooltip = The best wire: up to {color:key}2048 EU/t{/}. A network carries only as much as its weakest wire.
+
+# Metals
+block.ironworks.copper_ore = Copper Ore
+block.ironworks.silver_ore = Silver Ore
+block.ironworks.silver_ore.tooltip = Found deep down. Needs an iron pickaxe.
+item.ironworks.raw_copper = Raw Copper
+item.ironworks.raw_silver = Raw Silver
+item.ironworks.copper_ingot = Copper Ingot
+item.ironworks.silver_ingot = Silver Ingot
+item.ironworks.electrum_ingot = Electrum Ingot
+item.ironworks.electrum_ingot.tooltip = An alloy of gold and silver, mixed in a foundry.
+item.ironworks.rose_gold_ingot = Rose Gold Ingot
+item.ironworks.rose_gold_ingot.tooltip = An alloy of copper and gold, mixed in a foundry.
+block.ironworks.copper_block = Block of Copper
+block.ironworks.silver_block = Block of Silver
+block.ironworks.electrum_block = Block of Electrum
+block.ironworks.rose_gold_block = Block of Rose Gold
+block.ironworks.molten_metal = Molten Metal
+ironworks.molten.iron = Molten Iron
+ironworks.molten.gold = Molten Gold
+ironworks.molten.copper = Molten Copper
+ironworks.molten.silver = Molten Silver
+ironworks.molten.steel = Molten Steel
+ironworks.molten.electrum = Molten Electrum
+ironworks.molten.rose_gold = Molten Rose Gold
+
+# Foundry
+block.ironworks.foundry = Foundry
+block.ironworks.foundry.tooltip = Melts metal over coke or coal. Each metal needs its heat: a coal fire melts tin, gold, silver, copper and bronze, a {color:key}coke{/} fire iron too; steel needs an Electric Foundry. Melting burns fuel fast; keeping the pool hot takes much less. Gold and silver mix into electrum, copper and gold into rose gold, and seven parts copper to one of tin into bronze.{on_key:!core:sneak} Hold sneak for how to build it.{/on_key}{on_key:core:sneak} 5 wide, 5 deep, 3 tall: a floor of {color:key}Foundry Bricks{/} with this block in the middle of the front, two rings of bricks on it around a 3x3 pool, {color:key}Foundry Windows{/} in the middle three front blocks of both rings. Strike it with a Forge Hammer, or press {color:key}P{/} for the blueprint.{/on_key}
+block.ironworks.electric_foundry = Electric Foundry
+block.ironworks.electric_foundry.tooltip = A foundry heated by energy: melts twice as fast, hot enough even for steel, and uses less to stay hot. Metal drains from blast and arc furnaces fill it already molten, saving the melting.{on_key:!core:sneak} Hold sneak for how to build it.{/on_key}{on_key:core:sneak} Like the Foundry, but the middle 3x3 of the floor is {color:key}Heating Coils{/}. Run a cable to this block for power. Strike it with a Forge Hammer, or press {color:key}P{/} for the blueprint.{/on_key}
+menu.ironworks.foundry = Foundry
+menu.ironworks.electric_foundry = Electric Foundry
+block.ironworks.foundry_bricks = Foundry Bricks
+block.ironworks.foundry_window = Foundry Window
+block.ironworks.foundry_window.tooltip = Lets you see the molten pool inside a foundry.
+block.ironworks.heating_coil = Heating Coil
+block.ironworks.heating_coil.tooltip = The floor of an Electric Foundry.
+ironworks.foundry.input_slot = Metal to melt
+ironworks.foundry.fuel_slot = Fuel
+ironworks.foundry.cold = {#a0a0a0}Cold{/}
+ironworks.foundry.melting = {#ffa040}Melting{/}
+ironworks.foundry.keeping = {#ffd080}Keeping the pool hot{/}
+ironworks.foundry.metal = {0}: {color:key}{1}{/} mB
+ironworks.foundry.heat = Heat: {color:key}{0}°C{/}
+ironworks.foundry.too_cold = {#ff6040}Too cold for {0}{/} (needs {1}°C)
+
+# Metal channels
+block.ironworks.metal_drain = Metal Drain
+block.ironworks.metal_drain.tooltip = Put it against a formed Blast or Arc Furnace, facing away. It tips the furnace's ingots, molten, into metal channels that lead to a foundry.
+block.ironworks.metal_channel = Metal Channel
+block.ironworks.metal_channel.tooltip = An open brick trough. Runs metal from a drain to a foundry; you can see it flow.
+
+# Casting
+block.ironworks.pouring_spout = Pouring Spout
+block.ironworks.pouring_spout.tooltip = Put it on the side of a foundry, over a Casting Table. Use it to start or stop pouring the pool's bottom metal.
+block.ironworks.casting_table = Casting Table
+block.ironworks.casting_table.tooltip = Put a stencil in it and pour metal on it from a spout. The cast cools, then can be taken out. Steel stencils last forever; sand ones crumble after one cast.
+menu.ironworks.casting_table = Casting Table
+ironworks.casting.stencil_slot = Stencil
+ironworks.casting.empty = Waiting for metal
+ironworks.casting.filling = Filling: {color:key}{0}{/} / {1} mB
+ironworks.casting.cooling = {#80c0ff}Cooling{/}
+item.ironworks.ingot_stencil = Ingot Stencil
+item.ironworks.plate_stencil = Plate Stencil
+item.ironworks.rod_stencil = Rod Stencil
+item.ironworks.gear_stencil = Gear Stencil
+item.ironworks.block_stencil = Block Stencil
+item.ironworks.sand_ingot_stencil = Sand Ingot Stencil
+item.ironworks.sand_plate_stencil = Sand Plate Stencil
+item.ironworks.sand_rod_stencil = Sand Rod Stencil
+item.ironworks.sand_gear_stencil = Sand Gear Stencil
+item.ironworks.sand_block_stencil = Sand Block Stencil
+
+# Liquids and oil
+block.ironworks.crude_oil = Crude Oil
+item.ironworks.crude_oil_bucket = Crude Oil Bucket
+block.ironworks.diesel = Diesel
+item.ironworks.diesel_bucket = Diesel Bucket
+item.ironworks.diesel_bucket.tooltip = Burns in the {color:key}Diesel Generator{/}.
+block.ironworks.liquid_pipe = Liquid Pipe
+block.ironworks.liquid_pipe.tooltip = Carries crude oil, diesel and creosote between machines and tanks. Machines push what they make into it, twice a second.
+block.ironworks.glass_tank = Glass Tank
+block.ironworks.glass_tank.tooltip = Holds {color:key}8 buckets{/} of one liquid, and shows how full it is. It keeps to the first liquid put in it, even when empty: break it to start over. Stacked tanks pour down into the one below. Use a bucket on it to fill or empty it.
+ironworks.fluid.crude_oil = Crude Oil
+ironworks.fluid.diesel = Diesel
+ironworks.fluid.creosote = Creosote
+ironworks.fluid.empty = Empty
+ironworks.fluid.line = {0}: {color:key}{1}{/} / {2} mB
+block.ironworks.rig_base = Rig Base
+block.ironworks.rig_base.tooltip = Part of the {color:key}Nodding Rig{/}.
+block.ironworks.rig_frame = Rig Frame
+block.ironworks.rig_frame.tooltip = Part of the {color:key}Nodding Rig{/}: the A-frame the walking beam rests on.
+block.ironworks.nodding_rig = Nodding Rig
+block.ironworks.nodding_rig.tooltip = Pumps crude oil from the oil field under its chunk, with electricity ({color:key}48 EU/t{/}). Look for black seeps at the surface.{on_key:!core:sneak} Hold sneak for how to build it.{/on_key}{on_key:core:sneak} This block is the wellhead. Behind it: 3 {color:key}Rig Base{/} in a row. On the middle base: 2 {color:key}Rig Frames{/}, one on the other. Strike it with a Forge Hammer, or press {color:key}P{/} for the blueprint. Liquid pipes take the crude away.{/on_key}
+ironworks.rig.unknown = Sounding the ground…
+ironworks.rig.field = Oil field: {color:key}{0}{/} buckets left
+ironworks.rig.drained = Field drained: a trickle of {color:key}{0} mB/t{/}
+ironworks.rig.none = No oil field under this chunk: a trickle of {color:key}{0} mB/t{/}
+ironworks.rig.rate = Pumping {color:key}{0} mB/t{/}
+block.ironworks.oil_still = Oil Still
+block.ironworks.oil_still.tooltip = Boils crude oil into diesel with electricity ({color:key}32 EU/t{/}): 10 mB of crude makes 8 mB of diesel, and every 2 buckets leave a lump of bitumen.
+block.ironworks.diesel_generator = Diesel Generator
+block.ironworks.diesel_generator.tooltip = Burns diesel for {color:key}200 EU/t{/}: a bucket runs it for 50 seconds.
+item.ironworks.bitumen = Bitumen
+item.ironworks.bitumen.tooltip = Left in the Oil Still. Mixed with gravel and sand into {color:key}Asphalt{/}.
+block.ironworks.asphalt = Asphalt
+
+# Bessemer converter
+block.ironworks.bessemer_converter = Bessemer Converter
+block.ironworks.bessemer_converter.tooltip = Blows molten iron into steel in 30 seconds, without fuel.{on_key:!core:sneak} Hold sneak for how to use it.{/on_key}{on_key:core:sneak} Put it right under a {color:key}Pouring Spout{/} on a foundry's wall and use the spout: the foundry's molten iron runs in. Full ({color:key}9 ingots{/}), or 3 seconds after the iron stops, it blows. Then it tips forward and pours the steel into a {color:key}Casting Table{/} or a foundry in front of it.{/on_key}
+ironworks.bessemer.idle = Molten iron: {color:key}{0}{/} / {1} mB
+ironworks.bessemer.blowing = Blowing {color:key}{0} mB{/} of iron: {1} s left
+ironworks.bessemer.pouring = Pouring steel: {color:key}{0} mB{/} left
+
+# Machine status card (forge hammer held)
+ironworks.overlay.title = {0}
+ironworks.overlay.unformed = {#e08080}Not formed{/}: build it, then hold the Forge Hammer on it
+ironworks.overlay.trickle = No oil field left: a trickle
+ironworks.overlay.molten = Molten metal: {color:key}{0}{/} / {1} mB
+ironworks.overlay.idle = {#c0c0c0}Idle: nothing to work on{/}
+ironworks.overlay.no_power = {#ff8060}Idle: no power{/}
+ironworks.overlay.full = {#c0c0c0}Idle: its energy is full{/}
+
+# Blasting
+block.ironworks.blasting_charge = Blasting Charge
+block.ironworks.blasting_charge.tooltip = Stick it on rock. Fired from a {color:key}Plunger{/}, it blows a ball of rock about 5 blocks across loose, dropping what it was made of.
+item.ironworks.shot_wire = Shot Wire
+item.ironworks.shot_wire.tooltip = Use it on a {color:key}Blasting Charge{/}: the wire trails from your hand. Use it on a {color:key}Plunger{/} to tie it there. One wire per charge; carry several at once.
+block.ironworks.blasting_plunger = Plunger
+block.ironworks.blasting_plunger.tooltip = Push it to fire every charge wired to it, up to {color:key}8{/} charges and {color:key}64{/} blocks away. Stand well back.
+block.ironworks.iron_track = Iron Track
+block.ironworks.iron_track.tooltip = Lies straight, curves where two tracks meet at a corner, and climbs toward track one block higher. The {color:key}Forge Hammer{/} turns it to its next shape.
+item.ironworks.handcar = Handcar
+item.ironworks.handcar.tooltip = Put it on a track. Stand on it and use it to pump the lever: each stroke pushes it the way you look, a stroke the other way brakes. Sneak and use it to pick it up.
+entity.ironworks.handcar = Handcar
+block.ironworks.bench_supplier = Bench Supplier
+block.ironworks.bench_supplier.tooltip = Set it on a {color:key}Crafting Table{/} or an {color:key}Assembly Bench{/}. When a craft there uses up the last of an ingredient, it fetches more from the chests within {color:key}3{/} blocks. Lay out a recipe once and keep crafting; shift-click the result to craft until the chests run dry.
+block.ironworks.copper_chest = Copper Chest
+block.ironworks.copper_chest.tooltip = Holds {color:key}36{/} stacks.
+block.ironworks.iron_chest = Iron Chest
+block.ironworks.iron_chest.tooltip = Holds {color:key}54{/} stacks.
+block.ironworks.steel_chest = Steel Chest
+block.ironworks.steel_chest.tooltip = Holds {color:key}72{/} stacks.
+item.ironworks.parachute = Parachute
+item.ironworks.parachute.tooltip = Wear it in the chest slot. It opens when you fall a few blocks: you sink slowly, glide where you look and land unhurt. Sneak to cut it away. With the {color:key}Steam Fist{/} in launch mode, use it while gliding to blast forward.
+block.ironworks.tin_ore = Tin Ore
+block.ironworks.tin_ore.tooltip = Found in the upper stone. Needs a stone pickaxe.
+item.ironworks.raw_tin = Raw Tin
+item.ironworks.tin_ingot = Tin Ingot
+block.ironworks.tin_block = Block of Tin
+item.ironworks.bronze_ingot = Bronze Ingot
+item.ironworks.bronze_ingot.tooltip = An alloy of copper and tin, seven parts to one (about 88 % copper, like real tin bronze), mixed in a foundry.
+block.ironworks.bronze_block = Block of Bronze
+ironworks.molten.tin = Molten Tin
+ironworks.molten.bronze = Molten Bronze
+block.ironworks.bronze_chest = Bronze Chest
+block.ironworks.bronze_chest.tooltip = Holds {color:key}45{/} stacks.

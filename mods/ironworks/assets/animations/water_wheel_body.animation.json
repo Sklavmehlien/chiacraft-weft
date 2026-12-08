@@ -1,0 +1,20 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.water_wheel_body.spin_slow": {
+      "loop": true,
+      "animation_length": 8,
+      "bones": { "wheel": { "rotation": { "0": [0, 0, 0], "8": [0, 0, -360] } } }
+    },
+    "animation.water_wheel_body.spin": {
+      "loop": true,
+      "animation_length": 4,
+      "bones": { "wheel": { "rotation": { "0": [0, 0, 0], "4": [0, 0, -360] } } }
+    },
+    "animation.water_wheel_body.spin_fast": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": { "wheel": { "rotation": { "0": [0, 0, 0], "2": [0, 0, -360] } } }
+    }
+  }
+}

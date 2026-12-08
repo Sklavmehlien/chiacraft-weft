@@ -28,6 +28,7 @@ pub static HOST: Host = Host {
     entity_after,
     reg_recipe,
     reg_menu,
+    reg_menu_hook,
     set_player_menu,
     set_block_entity,
     reg_hud_element,
@@ -234,6 +235,7 @@ pub static HOST: Host = Host {
     dim_column,
     dim_carved,
     dim_surface,
+    item_entity_stack,
 };
 
 unsafe extern "C" fn fall_block(w: *mut abi::WorldCtx, pos: *const [i32; 3]) -> u64 {
@@ -675,6 +677,10 @@ unsafe extern "C" fn entity_push(w: *mut abi::WorldCtx, id: u64, v: *const [f64;
         }
         dim(w).push(id, v);
     }
+}
+
+unsafe extern "C" fn item_entity_stack(w: *mut abi::WorldCtx, id: u64) -> ItemStack {
+    unsafe { dim(w).entities.get(id).map(|e| e.item).unwrap_or_default() }
 }
 
 unsafe extern "C" fn entity_walk(w: *mut abi::WorldCtx, id: u64, dir: *const [f32; 2], speed: f32, jump: u32) {
@@ -1519,6 +1525,14 @@ unsafe extern "C" fn reg_menu(r: *mut abi::Registrar, d: *const abi::MenuDesc) {
         let r = reg(r);
         let owner = r.owner;
         r.game.menus.push(registry::copy_menu(owner, &*d));
+    }
+}
+
+unsafe extern "C" fn reg_menu_hook(r: *mut abi::Registrar, menu: Str, hook: u32, cb: abi::Callback) {
+    unsafe {
+        let r = reg(r);
+        let owner = r.owner;
+        r.game.menu_hooks.push((owner, menu.as_str().to_string(), hook, cb));
     }
 }
 

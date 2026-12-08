@@ -28,6 +28,8 @@ pub const BUILTIN: &[(&str, &str)] = &[
     (abi::comp::HARVEST_LEVEL, "u32"),
     (abi::comp::DAMAGE, "u32"),
     (abi::comp::HARDNESS, "f32"),
+    (abi::comp::CONDUCTOR_LIMIT, "u32"),
+    (abi::comp::USE_POSE, "u32"),
     (abi::comp::FRICTION, "f32"),
     (abi::comp::DRAG, "f32"),
     (abi::comp::LIGHT, "[u8;3]"),

@@ -5,6 +5,7 @@ mod audit;
 mod bodies;
 mod extend;
 mod gameplay;
+mod ironworks;
 mod liquids;
 mod looks;
 mod packages;
@@ -238,6 +239,25 @@ pub fn all() -> Vec<TestDef> {
         bodies::zombie_chases,
         bodies::neutral_mobs,
         bodies::morph,
+        ironworks::ironworks_coke_oven,
+        ironworks::ironworks_blast_furnace,
+        ironworks::ironworks_blueprint,
+        ironworks::ironworks_power,
+        ironworks::ironworks_water,
+        ironworks::ironworks_steam,
+        ironworks::ironworks_steam_fist,
+        ironworks::ironworks_press,
+        ironworks::ironworks_boat,
+        ironworks::ironworks_assembly,
+        ironworks::ironworks_construction,
+        ironworks::ironworks_foundry,
+        ironworks::ironworks_metal_drain,
+        ironworks::ironworks_oil,
+        ironworks::ironworks_bessemer,
+        ironworks::ironworks_blasting,
+        ironworks::ironworks_track,
+        ironworks::ironworks_comforts,
+        ironworks::ironworks_bronze,
     ]
 }
 

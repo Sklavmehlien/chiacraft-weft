@@ -112,12 +112,17 @@ pub fn meshing_urgent() -> &'static rayon::ThreadPool {
     })
 }
 
-/// Bulk work runs below normal priority: with every core busy loading, the frame and the
-/// server still get theirs when they need them.
+/// Bulk work runs below the frame and the server: with every core busy loading, they still get
+/// theirs when they need them. On Windows those threads are raised above normal instead and
+/// bulk work stays at normal: its scheduler runs strictly by priority, so below normal starved
+/// loading whenever any other program kept the cores busy (a build alongside a test run: worlds
+/// joined and got no terrain for minutes). Linux's nice only weighs shares, never starves.
 pub fn lower_priority() {
+    #[cfg(not(windows))]
     set_priority(PRIORITY_BELOW_NORMAL);
 }
 
+#[cfg_attr(windows, allow(dead_code))]
 const PRIORITY_BELOW_NORMAL: i32 = -1;
 pub(crate) const PRIORITY_ABOVE_NORMAL: i32 = 1;
 

@@ -472,10 +472,15 @@ impl App {
             textures,
             ui,
             post,
-            audio: crate::audio::Audio::new().map(|mut a| {
-                a.muted = self.opts.automated;
-                a
-            }),
+            // `WEFT_NO_AUDIO=1`: no audio device at all (tests that should not touch the
+            // system's audio engine); sounds are then neither played nor counted.
+            audio: (std::env::var_os("WEFT_NO_AUDIO").is_none_or(|v| v.is_empty() || v == "0"))
+                .then(crate::audio::Audio::new)
+                .flatten()
+                .map(|mut a| {
+                    a.muted = self.opts.automated;
+                    a
+                }),
             screens: Vec::new(),
             hud: {
                 let mut h = Hud::default();
@@ -2005,6 +2010,10 @@ struct UiCallbacks {
 /// One frame. Returns true when the app should quit.
 fn frame(r: &mut Running, opts: &Options) -> bool {
     r.retired = None;
+    // The wait for the GPU (vsync) first: left to the first upload of the frame, it landed
+    // inside the client's mesh-upload budget, which then let one mesh through a frame and kept
+    // a loading world unmeshed for a minute.
+    r.gpu.wait_frame_slot();
     let now = Instant::now();
     let dt = (now - r.last).as_secs_f64();
     r.last = now;
@@ -2034,7 +2043,9 @@ fn frame(r: &mut Running, opts: &Options) -> bool {
     update_game(r, dt, now);
     r.entity_ticks(dt as f32);
     r.client_packets();
+    let ts = Instant::now();
     play_sounds(r);
+    let sound_ms = ts.elapsed().as_secs_f32() * 1000.0;
     client_events(r);
     world_keys(r);
     r.poll_join();
@@ -2062,6 +2073,21 @@ fn frame(r: &mut Running, opts: &Options) -> bool {
     r.prof[3] = t3.duration_since(t2).as_secs_f32() * 1000.0;
     r.gpu.end_frame(&r.list);
     r.prof[4] = t3.elapsed().as_secs_f32() * 1000.0;
+    // A frame that takes long, or a long gap since the last one (time outside `frame`: the
+    // event loop, the window system), says where it went.
+    let total = now.elapsed().as_secs_f32() * 1000.0;
+    if r.frame_no > 10 && (total > 250.0 || dt > 0.5) {
+        log::warn!(
+            "slow frame {}: {total:.0} ms, {:.0} ms since the last: client update {:.0}, other cpu {:.0}, sounds {sound_ms:.0}, acquire {:.0}, record {:.0}, submit+present {:.0}",
+            r.frame_no,
+            dt * 1000.0,
+            r.prof[0],
+            r.prof[1],
+            r.prof[2],
+            r.prof[3],
+            r.prof[4]
+        );
+    }
     report_frame(r, dt);
     if capture_now {
         save_screenshot(r);

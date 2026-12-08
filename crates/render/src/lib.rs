@@ -329,6 +329,10 @@ pub trait Backend: Send {
     fn create_compute(&mut self, desc: &ComputeDesc) -> Result<PipelineId, Error>;
     fn destroy_pipeline(&mut self, pipeline: PipelineId);
 
+    /// Waits until the GPU is done with the last frame that used this frame's resources (with
+    /// vsync on, most of a frame's waiting happens here). The first upload or `begin_frame`
+    /// waits anyway; called first, the wait is not counted against a time budget.
+    fn wait_frame_slot(&mut self) {}
     /// `None` when the surface cannot be drawn to right now (minimized).
     fn begin_frame(&mut self) -> Option<FrameInfo>;
     fn end_frame(&mut self, cmds: &CommandList);
