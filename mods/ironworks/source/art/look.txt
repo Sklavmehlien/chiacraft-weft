@@ -2,7 +2,7 @@ loaded
 chat /time set noon
 chat /weather clear
 chat /gamemode creative
-chat /rule doMobSpawning 0
+chat /rule core:mob_spawning 0
 wait 2
 loaded
 chat /tick freeze
@@ -57,22 +57,33 @@ chat /setblock 40 100 0 ironworks:arc_casing[piece=11,front=north,grow=2,lit=tru
 chat /setblock 32 100 3 ironworks:metal_channel[east=true,west=true,metal=1,flow=3]
 chat /setblock 33 100 3 ironworks:metal_channel[east=true,west=true,metal=1,flow=3]
 chat /setblock 34 100 3 ironworks:metal_channel[east=true,west=true,metal=1,flow=1]
-chat /tk fill 37 100 4 39 101 4 ironworks:foundry_bricks
-chat /setblock 38 101 3 ironworks:pouring_spout[facing=south,pouring=1]
+chat /tk fill 44 100 4 46 101 4 ironworks:foundry_bricks
+chat /setblock 45 101 3 ironworks:pouring_spout[facing=south,pouring=1]
 chat /setblock 50 100 0 ironworks:bessemer_converter[facing=south,lit=true]
 chat /summon ironworks:bessemer_pear 50.5 100 0.5
 chat /summon ironworks:handcar 54.5 100 0.5
+chat /setblock 60 100 2 ironworks:nodding_rig[facing=south,formed=true,lit=false]
 chat /tk fill 60 100 -1 60 100 1 ironworks:rig_base
 chat /tk fill 60 101 0 60 102 0 ironworks:rig_frame
 chat /summon ironworks:nodding_rig_beam 60.5 103 0.5
 chat /summon ironworks:parachute_canopy 68.5 104 0.5
+wait 1
+chat /tk setprop 33 100 0 running true
+chat /tk setprop 34 100 0 running true
+chat /tk setprop 36 100 0 running true
+chat /tk setprop 12 100 8 running true
+chat /tk setprop 14 100 8 running true
+chat /tk setprop 16 100 8 running true
+chat /tk setprop 32 100 3 flow 3
+chat /tk setprop 33 100 3 flow 3
+chat /tk setprop 45 101 3 pouring 1
 wait 3
 chat /tp 8.5 101.2 4.5
 wait 2
 look 0 -10
 wait 4
 shot iw_cold_row.png
-chat /tp 3.5 101 2.5
+chat /tp 7.5 101.2 3.8
 wait 2
 look 0 -8
 wait 3
@@ -82,11 +93,15 @@ wait 2
 look 0 -10
 wait 4
 shot iw_lit_row.png
-chat /tp 3.5 101 10.5
+where clip_lit_row
+wait 8
+chat /tp 7.5 101.2 11.8
 wait 2
 look 0 -8
 wait 3
 shot iw_lit_close.png
+where clip_lit_close
+wait 8
 chat /tp 24.5 102.5 6.5
 wait 2
 look 0 -20
@@ -97,11 +112,22 @@ wait 2
 look 180 -18
 wait 3
 shot iw_states_back.png
+where clip_states_back
+wait 8
 chat /tp 36.5 102 7.5
 wait 2
 look 0 -22
 wait 3
 shot iw_states_front.png
+where clip_states_front
+wait 8
+chat /tp 43.5 102.2 0.5
+wait 2
+look 214 -22
+wait 3
+shot iw_spout.png
+where clip_spout
+wait 8
 chat /tp 50.5 101.6 3.5
 wait 2
 look 0 -12

@@ -1,27 +1,27 @@
-# Ironworks art: inventory and plan (12-08)
+# Ironworks art: inventory, how it was made, and code notes
 
-The Ironworks mod (`mods/ironworks`, Sklavmehlien's `ironworks-mod` branch, cc42683f7) came with
+The Ironworks mod (`mods/ironworks`, as of cc42683f7) came with
 placeholder art: every block and item texture is 16 px (our house style is 32 px), flat colours,
 no shading. This file lists every asset the code uses, its state, what replaces it, and the code
-issues found on the way (not fixed: art only).
+issues found on the way.
 
-Work folder (every generated image, sheet and script, kept for good):
-`~/Coding/chiacraft-archive/images/chiacraft-art/ironworks/` — `notes/blocks/` (a copy of dev's
-block tooling pointed at this worktree: batches `iw_*.tsv`, `gen/`, `tiles/`, `preview/`),
-`items/` (item jobs and runs), `iw_derive.py` (art made in code from approved art), `iw_gui.py`
-(GUI bars), `sheets/` (before/after sheets).
+The scripts beside this file make the art: `iw_derive.py` (art made in code from approved art,
+animation strips, glow masks), `iw_gui.py` (GUI bars), `iw_entities.py` (entity skins),
+`iw_render.py` (review renders of the code models), `batches/iw_*.tsv` (the generated block
+batches), `item_jobs.json` (item prompts), `build.sh` (runs them all), `look.txt` (the in-game
+look script).
 
-Status words: **placeholder** = 16 px flat stand-in (all of them today), **new** = redone at 32 px,
-**derived** = made in code from our approved dev art (recolour, merge, strip).
+Status words: **placeholder** = the 16 px flat stand-in it replaced, **new** = redone at 32 px,
+**derived** = made in code from our approved base-game art (recolour, merge, strip).
 
 ## How the art is made
 
 | What | How |
 |---|---|
-| Metal blocks (tin, silver, bronze, electrum, rose gold, steel) | derived: dev's approved `iron_block` gradient-mapped onto each metal's ramp; `copper_block` is dev's own |
-| Ores (copper, tin, silver) | derived: dev's graded ores (tile 0, on our stone); silver = tin's marks recoloured galena-dark with silver glints |
-| Ingots, raw ores | derived: dev's approved copper/tin/bronze/steel ingots and raw copper/tin as they are; silver, electrum, rose gold ingots recoloured from iron's; raw silver from raw iron |
-| Oil buckets | derived: dev's water bucket, the water recoloured to crude oil, diesel, creosote |
+| Metal blocks (tin, silver, bronze, electrum, rose gold, steel) | derived: the base game's approved `iron_block` gradient-mapped onto each metal's ramp; `copper_block` is the base game's own |
+| Ores (copper, tin, silver) | derived: the base game's graded ores (tile 0, on our stone); silver = tin's marks recoloured galena-dark with silver glints |
+| Ingots, raw ores | derived: the base game's approved copper/tin/bronze/steel ingots and raw copper/tin as they are; silver, electrum, rose gold ingots recoloured from iron's; raw silver from raw iron |
+| Oil buckets | derived: the base game's water bucket, the water recoloured to crude oil, diesel, creosote |
 | Molten metals (9) and oils (3) | derived: 16 looping frames drawn like our lava and water (`derive.py`'s drift), in each metal's heat ramp; molten `_e` masks as strips |
 | Bricks, casings, machine faces, chests, pipes, tracks, benches | new: generated with the block master prompt (`block-textures`), 4 a image, our approved tiles (furnace, iron block, bricks, steel plate, crucible, forge…) attached as the style key |
 | Lit/running fronts | generated beside their cold front, then derived: only the fire pixels (grown by one) pasted onto the cold front so the two never drift; `_idle` (not built yet) = the cold front duller and darker; `_e` masks redrawn at 32 px from the fire |
@@ -107,7 +107,7 @@ by, so a 2× picture lines up with no code change (`model.wgsl:49,59`).
 |---|---|---|---|
 | bessemer_pear (reshaped) | foot 6×2×6 @0,40; lower 9×3×9 @0,16; belly 11×5×11 @0,0; shoulder 9×3×9 @0,28; neck 7×2×7 @24,40; mouth 5×2×5 @0,50; pins 16×3×3 @22,50 | 64×64 / 64×64 | blow, tip, tipped, right |
 | handcar | deck 14×2×22 @0,0; beams 12×1.5×2 @76,0; wheels 1×5×5 @0,24; post 3×9×3 @12,24; handle 5×2×2 @24,24; lever beam 2×1×19 @0,36; bars 12×2×1.5 @44,36 | 128×64 / 128×64 | pump |
-| nodding_rig_beam (reshaped) | bearing 6×3×6 @96,64, gearbox 8×9×8 @68,88; beam 4×4×52 @0,0; horsehead 6×8×6 @0,64, 7×6×7 @24,64, 6×6×6 @52,64; wireline 1×23.5×1 @52,80; equalizer 17×3×3 @68,80; pitman arms 1×27×1 @60,80; crank arms 2×6.5×5 @0,80; shaft 10×2×2 @24,80 | 128×128 / 128×128 | nod |
+| nodding_rig_beam (reshaped) | bearing 6×3×6 @96,64, gearbox 8×9×8 @68,88; beam 4×4×52 @0,0; horsehead 6×8×6 @0,64, 7×6×7 @24,64, 6×6×6 @52,64; wireline 1×28.5×1 @52,80; equalizer 17×3×3 @68,80; pitman arms 1×27×1 @60,80; crank arms 2×6.5×5 @0,80; shaft 10×2×2 @24,80 | 128×128 / 128×128 | nod |
 | water_wheel_body | spokes 72×3×3, paddles 8×2×14, rims 30×4×4, **all @0,0** (issue 4) | 256×256 / 64×64 | spin_slow, spin, spin_fast |
 | parachute_canopy | 48×2×48 @0,0; 40×2×40 @0,50; 30×2×30 @0,92; 16×2×16 @160,50; cords 0.5×36×0.5 @192,0 | 256×128 / 256×128 | none |
 | parachute pack (worn) | player skin layout | 64×32 | – |
@@ -129,25 +129,28 @@ change needed for any of these, the states exist:
 | steam_engine_front_running, steam_press_front_lit | `running` / `lit` | steam wisps rising, 4 frames, frametime 4 |
 | conveyor_north/south/east/west (the belt top) | always moving | scrolls along its run, 8 frames at 4 px (the code's 2 px a tick at 16 px) |
 | water_turbine_top_spin | `spinning` | the runner turns, 8 frames over a quarter turn, housing still |
-| molten metals, oils | always | 16-frame drift like dev's lava, molten ones with `_e` |
+| molten metals, oils | always | 16-frame drift like the base game's lava, molten ones with `_e` |
 | nodding_rig_front_lit | `lit` | still (a green lamp; nothing moves on the face) |
 | Entities: pear, handcar, rig, water wheel, parachute | code animations | unchanged, new skins |
 
-Running with no animation (no state the textures could follow, a code prop first): the wheel
-generators and steel wheel generator (turned by the water wheel's axle, no `running`/`spinning`
-prop of their own), the extractor (no `running`), the metal channel (`flow` exists but the model
-ignores it), the pouring spout's stream, and glow pulses on the arc panel/trim and heating coil
-(always on).
+Picture-only state props (game logic unchanged; each set from what the code already tracks):
 
+| Block | Prop | Shows |
+|---|---|---|
+| wheel_generator, steel_wheel_generator | `running` (power > 0) | `{n}_back_running`: the hub turns, 4 frames at 0/22.5/45/67.5° |
+| extractor | `running` (it pulled an item) | `extractor_front_running`: the ring marches round its frame |
+| arc_casing | `lit` (the arc is lit) | `arc_panel`/`arc_trim` pulse; `_off` when cold |
+| heating_coil | `lit` (the electric foundry heats) | `heating_coil_top` pulses; `_off` when cold |
+| metal_channel | `flow` at full | `molten_{m}_flow` runs along the channel |
+| pouring_spout stream | `pouring` | `molten_{m}_fall` scrolls down |
 
-## Model code changed with the art (12-08)
+## Model code changed with the art
 
 `Part::cube` origins are relative to the part's pivot (`client/models.rs:165`), but four parts
 were written as if absolute, so they sat a pivot's offset away from where they were meant:
 
 - `oil.rs` beam_model: the crank hung 26 px below its meant place (3.5 blocks under the beam, apart
-  from it) and the beam floated 3 px over its bearing. Now relative, and rebuilt as a pumpjack on
-  the Manager's review: a stepped curved horsehead with the wireline off its face, an equalizer
+  from it) and the beam floated 3 px over its bearing. Now relative, and rebuilt as a pumpjack: a stepped curved horsehead with the wireline off its face, an equalizer
   under the tail with two pitman arms down to the crank shaft, the crank's counterweight arms, a
   gearbox on the base block carrying the shaft; the beam's hanging counterweight is gone. Same
   bones (`bearing`, `beam`, `crank`), so `nodding_rig_beam.animation.json` is unchanged.
@@ -157,9 +160,13 @@ were written as if absolute, so they sat a pivot's offset away from where they w
 - `parachute.rs` cords: hung at twice their offset (44 px out, off the canopy) and turned 38
   radians; now relative, and 38° (issue 5 below, fixed).
 
-`cargo check -p ironworks` passes. Not seen in the game yet (Tester).
+- `oil.rs` wireline: lengthened 5 px so the rod reaches the wellhead (the controller under the
+  horsehead).
 
-## Code issues seen (not fixed; for Sklavmehlien)
+Checked in game on a build of this branch: every block, front (cold, lit, running), animation,
+GUI and entity skin.
+
+## Code issues seen (not fixed)
 
 1. Cold iron and gold casts ask for `iron_block` / `gold_block` unqualified (casting.rs:170-172), so they resolve to missing `ironworks:` textures and show the magenta checker; they need `base:iron_block`, `base:gold_block`.
 2. The molten pool's sides squash the whole texture into `level` px (metals.rs:150-151 UV `[0,0,16,16]`); every other box crops (`-1`). Shows through foundry windows.
@@ -169,12 +176,12 @@ were written as if absolute, so they sat a pivot's offset away from where they w
 6. The blast furnace's flame gauge uses base's `flame` class (multiblock.rs:228), the others `ironworks_flame`.
 7. Liquid gauges reuse the energy bar at 80×6 (fluids.rs:448) while its art is 80×8; no liquid bar art.
 8. No glow for the nodding rig (colour [0,0,0], oil.rs:246); `steam_press_front_lit`, `nodding_rig_front_lit`, `graphite_electrode_lit` have no `_e`.
-9. `arc_panel_e`, `arc_trim_e`, `heating_coil_top_e` glow all the time, even when off.
+9. ~~`arc_panel_e`, `arc_trim_e`, `heating_coil_top_e` glow all the time~~ fixed with the `lit` props (above).
 10. Helper entities without `.no_egg()` get nameless spawn eggs: casting.rs:92, channel.rs:48, conveyor.rs:56 and 76, fluids.rs:163, blasting.rs:129.
 11. `src/cable.rs.new` is an empty leftover file.
 12. The arc furnace controller stays a full cube inside the formed shell, whose front wall is set back 2–5 px (arc.rs:91-99), so it sticks out.
 13. Bessemer posts reach y 17 (bessemer.rs:97-98); auto UV clamps to 0..16, so their top pixel stretches.
 14. The boat helm has no facing (always in the x-y plane); the rig frame's A-frame look must come from cutout transparency; the blasting charge's "fuse cap" isn't modelled; liquids have no `_flow` texture.
 
-Also: this branch is cut from public main, whose base textures are still 16 px; the 32 px Ironworks
-art matches dev's base art (where it will sit once merged), not main's.
+Also: this branch's base textures are still 16 px; the 32 px Ironworks art matches the newer 32 px
+base art, not this branch's.
