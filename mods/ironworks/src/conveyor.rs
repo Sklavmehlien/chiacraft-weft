@@ -61,11 +61,13 @@ pub fn register(r: &mut Registry) {
 
     r.block(&EXTRACTOR)
         .facing(Facings::HORIZONTAL, Toward::Player)
+        // Only for the picture: whether the last pull moved anything.
+        .prop("running", ["false", "true"])
         .states(|p, s| {
             let mut f = ["extractor_side"; 6];
             f[Dir::Up.face() as usize] = "extractor_top";
             f[Dir::Down.face() as usize] = "extractor_top";
-            f[p.facing().face() as usize] = "extractor_front";
+            f[p.facing().face() as usize] = if p.is("running", "true") { "extractor_front_running" } else { "extractor_front" };
             f[p.facing().opposite().face() as usize] = "extractor_back";
             s.faces(f)
         })
@@ -208,31 +210,41 @@ fn tick_extractors(b: &mut SystemBatch<u32>) {
         *wait = 0;
         let Some(st) = w.entity(id) else { continue };
         let pos = st.block_pos();
-        let Some(front) = facing(&w, pos) else { continue };
-        let out = step(pos, front);
-        if w.flags(out) & abi::block_flags::REPLACEABLE == 0 && !is_belt(&w, out) {
-            continue;
+        let moved = extract(&w, pos);
+        let want = if moved { "true" } else { "false" };
+        if w.prop(pos, "running") != Some(want) {
+            w.set_prop(pos, "running", want);
         }
-        let source = multiblock::item_owner(&w, step(pos, front.opposite()));
-        if source == 0 {
-            continue;
-        }
-        let Some(stack) = take(&w, source, EXTRACT_COUNT) else { continue };
-        let o = front.offset();
-        let at = [out[0] as f64 + 0.5 - o[0] as f64 * 0.3, out[1] as f64 + 0.25, out[2] as f64 + 0.5 - o[2] as f64 * 0.3];
-        w.spawn_item(at, stack);
-        // No toss: straight out onto the belt.
-        for item in w.near(at, 0.4, None) {
-            if w.item_stack(item) == stack {
-                if let Some(mut e) = w.entity(item) {
-                    if e.age == 0 {
-                        e.vel = [o[0] as f64 * 2.0, 0.0, o[2] as f64 * 2.0];
-                        w.set_entity(item, &e);
-                    }
+    }
+}
+
+/// One pull: moves a stack from the machine behind onto the belt in front; whether it did.
+fn extract(w: &World, pos: [i32; 3]) -> bool {
+    let Some(front) = facing(w, pos) else { return false };
+    let out = step(pos, front);
+    if w.flags(out) & abi::block_flags::REPLACEABLE == 0 && !is_belt(w, out) {
+        return false;
+    }
+    let source = multiblock::item_owner(w, step(pos, front.opposite()));
+    if source == 0 {
+        return false;
+    }
+    let Some(stack) = take(w, source, EXTRACT_COUNT) else { return false };
+    let o = front.offset();
+    let at = [out[0] as f64 + 0.5 - o[0] as f64 * 0.3, out[1] as f64 + 0.25, out[2] as f64 + 0.5 - o[2] as f64 * 0.3];
+    w.spawn_item(at, stack);
+    // No toss: straight out onto the belt.
+    for item in w.near(at, 0.4, None) {
+        if w.item_stack(item) == stack {
+            if let Some(mut e) = w.entity(item) {
+                if e.age == 0 {
+                    e.vel = [o[0] as f64 * 2.0, 0.0, o[2] as f64 * 2.0];
+                    w.set_entity(item, &e);
                 }
             }
         }
     }
+    true
 }
 
 /// Up to `n` items out of `owner`: from a machine's output slots, else (a chest) from anywhere.

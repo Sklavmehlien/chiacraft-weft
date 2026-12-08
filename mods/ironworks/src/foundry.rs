@@ -164,7 +164,12 @@ pub fn register(r: &mut Registry) {
         .on_use(multiblock::use_part)
         .tab(&TAB);
     r.block(&HEATING_COIL)
-        .textures("heating_coil_top", "heating_coil", "foundry_bricks")
+        // Only for the picture: the electric foundry it heats is running (its top glows).
+        .prop("lit", ["false", "true"])
+        .states(|p, s| {
+            let top = if p.is("lit", "true") { "heating_coil_top" } else { "heating_coil_top_off" };
+            s.textures(top, "heating_coil", "foundry_bricks")
+        })
         .sound_group("base:block.stone")
         .hardness(3.0)
         .mineable("pickaxe")
@@ -274,7 +279,7 @@ fn tick_foundries(b: &mut SystemBatch<Foundry>) {
             if was != 0 || (w.time() + id) % 20 == 0 {
                 show_pool(&w, pos, front, &[0; 9]);
             }
-            set_lit(&w, pos, false);
+            light(&w, pos, front, false);
             continue;
         }
         let inv = w.inventory(id);
@@ -371,7 +376,20 @@ fn tick_foundries(b: &mut SystemBatch<Foundry>) {
         if (w.time() + id) % POOL_EVERY == 0 || ticks > 1 {
             show_pool(&w, pos, front, &s.metals);
         }
-        set_lit(&w, pos, hot);
+        light(&w, pos, front, hot);
+    }
+}
+
+/// Lights the controller, and an electric foundry's heating coils with it (their glow only).
+fn light(w: &World, pos: [i32; 3], front: Dir, on: bool) {
+    let was = w.prop(pos, "lit") == Some("true");
+    set_lit(w, pos, on);
+    if was != on && ELECTRIC_FOUNDRY.is(w.get(pos)) {
+        for (p, _) in electric_layout(pos, front) {
+            if HEATING_COIL.is(w.get(p)) {
+                set_lit(w, p, on);
+            }
+        }
     }
 }
 

@@ -68,12 +68,18 @@ pub fn charge(w: &World, id: u64, mb: u32) {
 /// The pear, its +z the way it tips: a round-bellied vessel narrowing to the mouth at the top,
 /// pins out to the sides on which it turns.
 fn pear_model() -> Model {
+    // Boxes are relative to the pivot (the pins' axis sits 9 px up). Widths step 6-9-11-9-7-5 so
+    // the vessel reads as an egg: a narrow foot, a round belly between the posts (11 wide, clear of
+    // the stand's posts at 12), a tapering shoulder and neck, the mouth set a pixel forward.
     let parts = vec![Part::new("pear", [0.0, 9.0, 0.0])
-        .cube([-4.0, 1.0, -4.0], [8.0, 2.0, 8.0], [0.0, 0.0])
-        .cube([-5.5, 3.0, -5.5], [11.0, 7.0, 11.0], [0.0, 10.0])
-        .cube([-4.5, 10.0, -4.5], [9.0, 3.0, 9.0], [0.0, 28.0])
-        .cube([-3.0, 13.0, -3.0], [6.0, 3.0, 6.0], [36.0, 28.0])
-        .cube([-8.0, 7.5, -1.5], [16.0, 3.0, 3.0], [0.0, 40.0])];
+        .cube([-3.0, 1.0, -3.0], [6.0, 2.0, 6.0], [0.0, 40.0])
+        .cube([-4.5, 3.0, -4.5], [9.0, 3.0, 9.0], [0.0, 16.0])
+        .cube([-5.5, 6.0, -5.5], [11.0, 5.0, 11.0], [0.0, 0.0])
+        .cube([-4.5, 11.0, -4.5], [9.0, 3.0, 9.0], [0.0, 28.0])
+        .cube([-3.5, 14.0, -3.5], [7.0, 2.0, 7.0], [24.0, 40.0])
+        .cube([-2.5, 16.0, -1.5], [5.0, 2.0, 5.0], [0.0, 50.0])
+        // The trunnion pins it turns on, resting on the stand's posts.
+        .cube([-8.0, 7.5, -1.5], [16.0, 3.0, 3.0], [22.0, 50.0])];
     Model::from(parts).uv(64, 64)
 }
 

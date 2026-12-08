@@ -77,8 +77,11 @@ pub fn register(r: &mut Registry) {
                 let m = &METALS[pouring - 1];
                 let tex = format!("molten_{}", m.name);
                 let f = (tex.as_str(), [-1.0, 0.0, 0.0, 0.0]);
+                // The falling stream: the metal pouring down (a strip that scrolls down).
+                let fall = format!("molten_{}_fall", m.name);
+                let g = (fall.as_str(), [-1.0, 0.0, 0.0, 0.0]);
                 s = s
-                    .framed_box(frame, [7.0, 0.0, 10.5], [9.0, 6.0, 12.5], [f; 6])
+                    .framed_box(frame, [7.0, 0.0, 10.5], [9.0, 6.0, 12.5], [g; 6])
                     .framed_box(frame, [6.5, 8.5, 11.0], [9.5, 9.5, 16.0], [f; 6])
                     .light_rgb(m.light[0], m.light[1], m.light[2]);
             }

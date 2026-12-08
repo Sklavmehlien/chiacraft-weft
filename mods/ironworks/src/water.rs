@@ -288,12 +288,16 @@ fn wheel_generators(r: &mut Registry) {
     r.system(&WHEEL_STATE, tick_wheel_generators);
     for (block, side, max) in [(&WHEEL_GENERATOR, "wheel_generator", 2u32), (&STEEL_WHEEL_GENERATOR, "steel_wheel_generator", 5u32)] {
         let back = format!("{side}_back");
+        let back_running = format!("{side}_back_running");
         r.machine(block, &WHEEL_MENU)
             .block(move |b| {
                 b.facing(Facings::HORIZONTAL, Toward::Player)
+                    // Only for the picture: the shaft turns in the back face while it makes power.
+                    .prop("running", ["false", "true"])
                     .states(move |p, s| {
                         let mut f = [side; 6];
-                        f[p.facing().opposite().face() as usize] = back.as_str();
+                        f[p.facing().opposite().face() as usize] =
+                            if p.is("running", "true") { back_running.as_str() } else { back.as_str() };
                         s.faces(f)
                     })
                     .hardness(3.5)
@@ -375,6 +379,11 @@ fn tick_wheel_generators(b: &mut SystemBatch<WheelGen>) {
             s.wheels = wheels;
             s.water = water;
             s.power = water * WHEEL_PER_WATER;
+            let want = if s.power > 0 { "true" } else { "false" };
+            let pos = st.block_pos();
+            if w.prop(pos, "running") != Some(want) {
+                w.set_prop(pos, "running", want);
+            }
         }
         if s.power > 0 {
             charge(&w, id, s.power, ticks);

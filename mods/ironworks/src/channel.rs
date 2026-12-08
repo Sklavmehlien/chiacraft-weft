@@ -111,7 +111,10 @@ fn channel_model<'s>(p: &Props, s: State<'s>) -> State<'s> {
     let metal = p.int("metal") as usize;
     if metal > 0 {
         let m = &METALS[metal - 1];
-        let tex: &'static str = Box::leak(format!("molten_{}", m.name).into_boxed_str());
+        // Fresh metal runs (a faster flowing picture); in its last steps it settles.
+        let running = p.int("flow") >= FLOW_STEPS;
+        let tex: &'static str =
+            Box::leak(format!("molten_{}{}", m.name, if running { "_flow" } else { "" }).into_boxed_str());
         let f = (tex, [-1.0, 0.0, 0.0, 0.0]);
         s = s.model_box_faces([5.0, 2.0, 5.0], [11.0, 3.0, 11.0], [f; 6]);
         for (side, lo, hi) in [

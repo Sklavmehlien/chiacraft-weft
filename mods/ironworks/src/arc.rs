@@ -184,6 +184,8 @@ pub fn register(r: &mut Registry) {
         .prop("piece", 0..=27)
         .prop("front", ["north", "south", "west", "east"])
         .prop("grow", 0..=2)
+        // Only for the picture: the furnace runs (the panel and trim glow).
+        .prop("lit", ["false", "true"])
         .states(move |p, mut s| {
             let piece = p.int("piece");
             if piece == 0 {
@@ -191,7 +193,13 @@ pub fn register(r: &mut Registry) {
             }
             let frame = p.frame();
             let scale = [0.35, 0.7, 1.0][p.int("grow").min(2) as usize];
+            let lit = p.is("lit", "true");
             for (lo, hi, tex) in piece_boxes(&shell, piece as i64, scale) {
+                let tex = match (tex, lit) {
+                    ("arc_panel", false) => "arc_panel_off",
+                    ("arc_trim", false) => "arc_trim_off",
+                    (t, _) => t,
+                };
                 let f = (tex, [-1.0, 0.0, 0.0, 0.0]);
                 s = s.framed_box(frame, lo, hi, [f; 6]);
             }
@@ -380,6 +388,17 @@ fn light_electrodes(w: &World, ctrl: [i32; 3], on: bool) {
     for p in electrodes(ctrl, front) {
         if ELECTRODE.is(w.get(p)) {
             w.set_prop(p, "arc", if on { "true" } else { "false" });
+        }
+    }
+    // The shell's panels and trim glow while it runs.
+    for up in -1..=1 {
+        for depth in 0..=2 {
+            for across in -1..=1 {
+                let p = cell(ctrl, front, across, depth, up);
+                if ARC_CASING.is(w.get(p)) {
+                    w.set_prop(p, "lit", if on { "true" } else { "false" });
+                }
+            }
         }
     }
 }
