@@ -174,21 +174,30 @@ fn pivot(ctrl: [i32; 3], front: Dir) -> [f64; 3] {
 /// The walking beam, its +z toward the wellhead: the beam on its bearing, the horsehead over the
 /// well with the rod down to it, the counterweight at the back, and the crank under it.
 fn beam_model() -> Model {
+    // Boxes are relative to their part's pivot. The beam turns about the bearing's top (y 3), the
+    // crank about its shaft (y -26, z -16, over the base block behind the frame).
     let parts = vec![
-        Part::new("bearing", [0.0, 0.0, 0.0]).cube([-3.0, 0.0, -3.0], [6.0, 3.0, 6.0], [96.0, 64.0]),
+        Part::new("bearing", [0.0, 0.0, 0.0])
+            .cube([-3.0, 0.0, -3.0], [6.0, 3.0, 6.0], [96.0, 64.0])
+            // The gearbox on the base, carrying the crank shaft.
+            .cube([-4.0, -32.0, -20.0], [8.0, 9.0, 8.0], [68.0, 88.0]),
         Part::new("beam", [0.0, 3.0, 0.0])
-            .cube([-2.0, 3.0, -26.0], [4.0, 4.0, 58.0], [0.0, 0.0])
-            // The horsehead.
-            .cube([-3.0, -11.0, 28.0], [6.0, 19.0, 5.0], [0.0, 64.0])
-            .cube([-3.0, 4.0, 25.0], [6.0, 4.0, 3.0], [24.0, 88.0])
-            // The rod down to the well.
-            .cube([-0.5, -27.0, 32.0], [1.0, 16.0, 1.0], [48.0, 64.0])
-            // The counterweight.
-            .cube([-5.0, -6.0, -27.0], [10.0, 9.0, 9.0], [0.0, 96.0]),
+            .cube([-2.0, 0.0, -22.0], [4.0, 4.0, 52.0], [0.0, 0.0])
+            // The horsehead: a curved head stepped out over the well.
+            .cube([-3.0, -1.0, 27.0], [6.0, 8.0, 6.0], [0.0, 64.0])
+            .cube([-3.5, -7.0, 28.0], [7.0, 6.0, 7.0], [24.0, 64.0])
+            .cube([-3.0, -13.0, 27.0], [6.0, 6.0, 6.0], [52.0, 64.0])
+            // The wireline and rod down to the well, off the head's face.
+            .cube([-0.5, -30.0, 35.5], [1.0, 23.5, 1.0], [52.0, 80.0])
+            // The equalizer under the tail and the two pitman arms down to the crank.
+            .cube([-8.5, -2.5, -18.0], [17.0, 3.0, 3.0], [68.0, 80.0])
+            .cube([7.5, -29.0, -17.0], [1.0, 27.0, 1.0], [60.0, 80.0])
+            .cube([-8.5, -29.0, -17.0], [1.0, 27.0, 1.0], [60.0, 80.0]),
         Part::new("crank", [0.0, -26.0, -16.0])
-            .cube([5.0, -30.0, -20.0], [2.0, 8.0, 8.0], [64.0, 64.0])
-            .cube([-7.0, -30.0, -20.0], [2.0, 8.0, 8.0], [64.0, 64.0])
-            .cube([-5.0, -27.0, -17.0], [10.0, 2.0, 2.0], [64.0, 96.0]),
+            // The two crank arms with their counterweights, and the shaft through the gearbox.
+            .cube([5.0, -5.0, -2.5], [2.0, 6.5, 5.0], [0.0, 80.0])
+            .cube([-7.0, -5.0, -2.5], [2.0, 6.5, 5.0], [0.0, 80.0])
+            .cube([-5.0, -1.0, -1.0], [10.0, 2.0, 2.0], [24.0, 80.0]),
     ];
     Model::from(parts).uv(128, 128)
 }

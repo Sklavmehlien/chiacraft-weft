@@ -106,11 +106,13 @@ fn canopy_model() -> Model {
             .cube([-8.0, 6.0, -8.0], [16.0, 2.0, 16.0], [160.0, 50.0]),
     ];
     // Each cord hangs from the canopy's edge and leans in toward the wearer.
-    for (x, z, rx, rz) in [(22.0, 0.0, 0.0, -38.0), (-22.0, 0.0, 0.0, 38.0), (0.0, 22.0, 38.0, 0.0), (0.0, -22.0, -38.0, 0.0)] {
+    // Rotations in radians (`Part::rotation`); boxes relative to the pivot on the edge.
+    let lean = 38f32.to_radians();
+    for (x, z, rx, rz) in [(22.0, 0.0, 0.0, -lean), (-22.0, 0.0, 0.0, lean), (0.0, 22.0, lean, 0.0), (0.0, -22.0, -lean, 0.0)] {
         parts.push(
             Part::new(if x > 0.0 { "cord_e" } else if x < 0.0 { "cord_w" } else if z > 0.0 { "cord_s" } else { "cord_n" }, [x, 0.0, z])
                 .rotation(rx, 0.0, rz)
-                .cube([x - 0.25, -36.0, z - 0.25], [0.5, 36.0, 0.5], [192.0, 0.0])
+                .cube([-0.25, -36.0, -0.25], [0.5, 36.0, 0.5], [192.0, 0.0])
                 .child_of(0),
         );
     }
