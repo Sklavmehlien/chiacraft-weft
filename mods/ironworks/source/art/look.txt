@@ -1,0 +1,130 @@
+loaded
+chat /time set noon
+chat /weather clear
+chat /gamemode creative
+chat /rule doMobSpawning 0
+wait 2
+loaded
+chat /tick freeze
+chat /tk fill -4 97 -12 80 99 16 base:dirt
+chat /tk fill -4 99 -12 80 99 16 base:grass
+chat /tk fill -4 100 -12 80 112 16 air
+chat /setblock 0 100 0 ironworks:coke_oven[facing=south,formed=true,lit=false]
+chat /setblock 2 100 0 ironworks:blast_furnace[facing=south,formed=true,lit=false]
+chat /setblock 4 100 0 ironworks:arc_furnace[facing=south,formed=true,lit=false]
+chat /setblock 6 100 0 ironworks:foundry[facing=south,formed=true,lit=false]
+chat /setblock 8 100 0 ironworks:electric_foundry[facing=south,formed=true,lit=false]
+chat /setblock 10 100 0 ironworks:creosote_power_plant[facing=south,formed=true,lit=false]
+chat /setblock 12 100 0 ironworks:steam_press[facing=south,formed=true,lit=false]
+chat /setblock 14 100 0 ironworks:boiler[facing=south,formed=true,lit=false]
+chat /setblock 16 100 0 ironworks:nodding_rig[facing=south,formed=true,lit=false]
+chat /setblock 0 100 8 ironworks:coke_oven[facing=south,formed=true,lit=true]
+chat /setblock 2 100 8 ironworks:blast_furnace[facing=south,formed=true,lit=true]
+chat /setblock 4 100 8 ironworks:arc_furnace[facing=south,formed=true,lit=true]
+chat /setblock 6 100 8 ironworks:foundry[facing=south,formed=true,lit=true]
+chat /setblock 8 100 8 ironworks:electric_foundry[facing=south,formed=true,lit=true]
+chat /setblock 10 100 8 ironworks:creosote_power_plant[facing=south,formed=true,lit=true]
+chat /setblock 12 100 8 ironworks:oil_still[facing=south,running=true]
+chat /setblock 14 100 8 ironworks:diesel_generator[facing=south,running=true]
+chat /setblock 16 100 8 ironworks:steam_engine[facing=south,running=true]
+chat /tk fill 20 100 0 20 100 0 ironworks:coke_bricks
+chat /tk fill 21 100 0 21 100 0 ironworks:blast_bricks
+chat /tk fill 22 100 0 22 100 0 ironworks:foundry_bricks
+chat /tk fill 23 100 0 23 100 0 ironworks:arc_casing
+chat /tk fill 24 100 0 24 100 0 ironworks:press_casing
+chat /tk fill 25 100 0 25 100 0 ironworks:plant_casing
+chat /tk fill 26 100 0 26 100 0 ironworks:glass_tank
+chat /tk fill 27 100 0 27 100 0 ironworks:iron_chest
+chat /tk fill 28 100 0 28 100 0 ironworks:steel_block
+chat /tk fill 29 100 0 29 100 0 ironworks:coke_block
+chat /tk fill 20 101 0 20 101 0 ironworks:copper_ore
+chat /tk fill 21 101 0 21 101 0 ironworks:tin_ore
+chat /tk fill 22 101 0 22 101 0 ironworks:silver_ore
+chat /tk fill 23 101 0 23 101 0 ironworks:foundry_window
+chat /tk fill 24 101 0 24 101 0 ironworks:heating_coil
+chat /tk fill 25 101 0 25 101 0 ironworks:treated_planks
+chat /tk fill 26 101 0 29 101 0 ironworks:asphalt
+chat /tk fill 20 100 3 29 100 3 ironworks:conveyor_belt
+chat /setblock 32 100 0 ironworks:wheel_generator[facing=north,running=false]
+chat /setblock 33 100 0 ironworks:wheel_generator[facing=north,running=true]
+chat /setblock 34 100 0 ironworks:steel_wheel_generator[facing=north,running=true]
+chat /setblock 35 100 0 ironworks:extractor[facing=north,running=false]
+chat /setblock 36 100 0 ironworks:extractor[facing=south,running=true]
+chat /setblock 37 100 0 ironworks:heating_coil[lit=false]
+chat /setblock 38 100 0 ironworks:heating_coil[lit=true]
+chat /setblock 39 100 0 ironworks:arc_casing[piece=11,front=north,grow=2,lit=false]
+chat /setblock 40 100 0 ironworks:arc_casing[piece=11,front=north,grow=2,lit=true]
+chat /setblock 32 100 3 ironworks:metal_channel[east=true,west=true,metal=1,flow=3]
+chat /setblock 33 100 3 ironworks:metal_channel[east=true,west=true,metal=1,flow=3]
+chat /setblock 34 100 3 ironworks:metal_channel[east=true,west=true,metal=1,flow=1]
+chat /tk fill 37 100 4 39 101 4 ironworks:foundry_bricks
+chat /setblock 38 101 3 ironworks:pouring_spout[facing=south,pouring=1]
+chat /setblock 50 100 0 ironworks:bessemer_converter[facing=south,lit=true]
+chat /summon ironworks:bessemer_pear 50.5 100 0.5
+chat /summon ironworks:handcar 54.5 100 0.5
+chat /tk fill 60 100 -1 60 100 1 ironworks:rig_base
+chat /tk fill 60 101 0 60 102 0 ironworks:rig_frame
+chat /summon ironworks:nodding_rig_beam 60.5 103 0.5
+chat /summon ironworks:parachute_canopy 68.5 104 0.5
+wait 3
+chat /tp 8.5 101.2 4.5
+wait 2
+look 0 -10
+wait 4
+shot iw_cold_row.png
+chat /tp 3.5 101 2.5
+wait 2
+look 0 -8
+wait 3
+shot iw_cold_close.png
+chat /tp 8.5 101.2 12.5
+wait 2
+look 0 -10
+wait 4
+shot iw_lit_row.png
+chat /tp 3.5 101 10.5
+wait 2
+look 0 -8
+wait 3
+shot iw_lit_close.png
+chat /tp 24.5 102.5 6.5
+wait 2
+look 0 -20
+wait 3
+shot iw_blocks.png
+chat /tp 36.5 101.8 -3.5
+wait 2
+look 180 -18
+wait 3
+shot iw_states_back.png
+chat /tp 36.5 102 7.5
+wait 2
+look 0 -22
+wait 3
+shot iw_states_front.png
+chat /tp 50.5 101.6 3.5
+wait 2
+look 0 -12
+wait 3
+shot iw_pear.png
+chat /tp 54.5 101.8 3.5
+wait 2
+look 0 -25
+wait 3
+shot iw_handcar.png
+chat /tp 65.5 103 0.5
+wait 2
+look 90 -5
+wait 3
+shot iw_pumpjack_side.png
+chat /tp 63.5 103.5 4.5
+wait 2
+look 35 -12
+wait 3
+shot iw_pumpjack_3q.png
+chat /tp 68.5 101 5.5
+wait 2
+look 0 25
+wait 3
+shot iw_parachute.png
+quit
