@@ -171,7 +171,7 @@ def rig_beam():
     paint_cube(img, (0, 64), (6, 8, 6), paint)  # horsehead
     paint_cube(img, (24, 64), (7, 6, 7), paint)
     paint_cube(img, (52, 64), (6, 6, 6), paint)
-    paint_cube(img, (52, 80), (1, 23.5, 1), rod)  # wireline
+    paint_cube(img, (52, 80), (1, 28.5, 1), rod)  # wireline
     paint_cube(img, (68, 80), (17, 3, 3), paint)  # equalizer
     paint_cube(img, (60, 80), (1, 27, 1), iron)  # pitman arms
     paint_cube(img, (0, 80), (2, 6.5, 5), crank)  # crank arms + weights

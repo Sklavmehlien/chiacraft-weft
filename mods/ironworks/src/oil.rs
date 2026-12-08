@@ -187,8 +187,8 @@ fn beam_model() -> Model {
             .cube([-3.0, -1.0, 27.0], [6.0, 8.0, 6.0], [0.0, 64.0])
             .cube([-3.5, -7.0, 28.0], [7.0, 6.0, 7.0], [24.0, 64.0])
             .cube([-3.0, -13.0, 27.0], [6.0, 6.0, 6.0], [52.0, 64.0])
-            // The wireline and rod down to the well, off the head's face.
-            .cube([-0.5, -30.0, 35.5], [1.0, 23.5, 1.0], [52.0, 80.0])
+            // The wireline and rod down to the wellhead's top (y -35 here is the controller's top, 2 blocks down), off the head's face.
+            .cube([-0.5, -35.0, 35.5], [1.0, 28.5, 1.0], [52.0, 80.0])
             // The equalizer under the tail and the two pitman arms down to the crank.
             .cube([-8.5, -2.5, -18.0], [17.0, 3.0, 3.0], [68.0, 80.0])
             .cube([7.5, -29.0, -17.0], [1.0, 27.0, 1.0], [60.0, 80.0])
